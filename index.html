@@ -240,6 +240,73 @@
   .feat-list p::before { content: counter(f); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--l-700); color: var(--white); font-weight: 700; font-size: 13.5px; margin: 0 0 10px; }
   .feat-list li:nth-child(n+4) p::before { background: var(--l-100); color: var(--l-900); }
 
+  /* «Qué hace la app»: mini-vídeos hechos con las capturas reales (se traducen solas) */
+  .feat-list .vs { position: absolute; inset: 0; border: 5px solid var(--case); border-bottom: 0; border-radius: 18px 18px 0 0; overflow: hidden; background: #f8fafc; transform-origin: 50% 0; transition: transform .45s var(--ease-out); }
+  .feat-list li:hover .vs { transform: scale(1.03); }
+  .feat-list .shot .vs img { border: 0; border-radius: 0; transform: none; }
+  .feat-list .ly { position: absolute; left: 0; top: 0; width: 100%; will-change: transform, opacity; }
+  .feat-list .ly img { display: block; width: 100%; height: auto; }
+  .feat-list .ly + .ly { opacity: 0; }
+  .vs .tap { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: rgba(91, 84, 232, .35); box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 2px 8px rgba(18, 17, 42, .35); opacity: 0; pointer-events: none; }
+  .vs .scan { position: absolute; left: 6%; right: 6%; height: 3px; border-radius: 3px; background: #a78bfa; box-shadow: 0 0 14px 4px rgba(167, 139, 250, .7); opacity: 0; }
+  .vs .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .vs .ring { position: absolute; width: 22%; aspect-ratio: 1.6; margin: 0; border: 3px solid #16a34a; border-radius: 999px; box-shadow: 0 0 0 4px rgba(22, 163, 74, .18), 0 0 14px rgba(22, 163, 74, .45); opacity: 0; transform: translate(-50%, -50%); }
+  .vs .paper { position: absolute; left: 12%; width: 76%; bottom: 0; transform: translateY(110%); filter: drop-shadow(0 6px 14px rgba(18, 17, 42, .28)); }
+  .vs .paper svg { display: block; width: 100%; height: auto; }
+  .vs .xls { position: absolute; left: 50%; bottom: 12px; display: flex; align-items: center; gap: 8px; padding: 8px 12px 8px 8px; border-radius: 12px; background: #fff; box-shadow: 0 8px 22px -6px rgba(18, 17, 42, .35); font: 600 12px/1 "Geist", system-ui, sans-serif; color: #0f172a; white-space: nowrap; opacity: 0; transform: translate(-50%, 140%); }
+  .vs .xls b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: #16a34a; color: #fff; font-size: 14px; }
+  .vs .xls svg { width: 14px; height: 14px; color: #16a34a; }
+
+  /* Se pausan fuera de pantalla (el JS añade .play cuando la tarjeta se ve) */
+  .vs *, .vs { animation-duration: 7s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.45, 0, .25, 1); animation-play-state: paused; }
+  .feat-list li.on { border-color: #c4b5fd; box-shadow: 0 0 0 3px rgba(139, 92, 246, .14), 0 8px 18px -8px rgba(91, 84, 232, .25); }
+
+  /* 1 · Plantilla: datos → respuestas correctas, toques en las burbujas */
+  .v1 .ly:nth-of-type(1) { animation-name: v1a; }
+  .v1 .ly:nth-of-type(2) { animation-name: v1b; }
+  @keyframes v1a { 0%, 8% { transform: translateY(0); opacity: 1; } 28% { transform: translateY(-14%); opacity: 1; } 34%, 100% { transform: translateY(-14%); opacity: 0; } }
+  @keyframes v1b { 0%, 28% { transform: translateY(0); opacity: 0; } 34%, 40% { transform: translateY(0); opacity: 1; } 50%, 92% { transform: translateY(-15%); opacity: 1; } 100% { transform: translateY(-15%); opacity: 0; } }
+  .v1 .t1 { animation-name: tapA; } .v1 .t2 { animation-name: tapB; } .v1 .t3 { animation-name: tapC; }
+  @keyframes tapA { 0%, 54% { opacity: 0; transform: scale(.4); } 57% { opacity: 1; transform: scale(1); } 62% { opacity: 0; transform: scale(1.5); } 100% { opacity: 0; } }
+  @keyframes tapB { 0%, 64% { opacity: 0; transform: scale(.4); } 67% { opacity: 1; transform: scale(1); } 72% { opacity: 0; transform: scale(1.5); } 100% { opacity: 0; } }
+  @keyframes tapC { 0%, 74% { opacity: 0; transform: scale(.4); } 77% { opacity: 1; transform: scale(1); } 82% { opacity: 0; transform: scale(1.5); } 100% { opacity: 0; } }
+
+  /* 2 · Imprimir: bajar hasta el botón, tocar y sale la hoja */
+  .v2 .ly { animation-name: v2a; }
+  @keyframes v2a { 0%, 10% { transform: translateY(0); opacity: 1; } 38%, 94% { transform: translateY(-48%); opacity: 1; } 98% { transform: translateY(-48%); opacity: 0; } 99% { transform: translateY(0); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+  .v2 .t1 { animation-name: tapP; }
+  @keyframes tapP { 0%, 42% { opacity: 0; transform: scale(.4); } 45% { opacity: 1; transform: scale(1); } 51% { opacity: 0; transform: scale(1.6); } 100% { opacity: 0; } }
+  .v2 .paper { animation-name: paper; }
+  @keyframes paper { 0%, 52% { transform: translateY(110%) rotate(0); } 64%, 92% { transform: translateY(6%) rotate(-2deg); } 98%, 100% { transform: translateY(110%) rotate(0); } }
+
+  /* 3 · Escanear: encuadrar, foto y nota corregida */
+  .v3 .ly:nth-of-type(1) { animation-name: v3a; }
+  .v3 .ly:nth-of-type(2) { animation-name: v3b; }
+  @keyframes v3a { 0%, 6% { transform: translateY(0); opacity: 1; } 18%, 54% { transform: translateY(-40%); opacity: 1; } 58%, 100% { transform: translateY(-40%); opacity: 0; } }
+  @keyframes v3b { 0%, 54% { opacity: 0; } 58%, 95% { opacity: 1; } 100% { opacity: 0; } }
+  .v3 .scan { animation-name: scan; }
+  @keyframes scan { 0%, 18% { top: 12%; opacity: 0; } 21% { opacity: 1; } 40% { top: 70%; opacity: 1; } 44%, 100% { top: 70%; opacity: 0; } }
+  .v3 .t1 { animation-name: tapS; }
+  @keyframes tapS { 0%, 44% { opacity: 0; transform: scale(.4); } 47% { opacity: 1; transform: scale(1); } 52% { opacity: 0; transform: scale(1.6); } 100% { opacity: 0; } }
+  .v3 .flash { animation-name: flash; }
+  @keyframes flash { 0%, 52% { opacity: 0; } 55% { opacity: .95; } 62%, 100% { opacity: 0; } }
+  .v3 .ring { animation-name: ring; }
+  @keyframes ring { 0%, 64% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); } 70%, 90% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 95%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1); } }
+
+  /* 4 · Resultados: recorrer las estadísticas y pasar al progreso */
+  .v4 .ly:nth-of-type(1) { animation-name: v4a; }
+  .v4 .ly:nth-of-type(2) { animation-name: v4b; }
+  @keyframes v4a { 0%, 8% { transform: translateY(0); opacity: 1; } 40%, 48% { transform: translateY(-36%); opacity: 1; } 54%, 100% { transform: translateY(-36%); opacity: 0; } }
+  @keyframes v4b { 0%, 48% { transform: translateY(-6%); opacity: 0; } 54% { transform: translateY(-6%); opacity: 1; } 68%, 94% { transform: translateY(-30%); opacity: 1; } 100% { transform: translateY(-30%); opacity: 0; } }
+  .v4 .t1 { animation-name: tapR; }
+  @keyframes tapR { 0%, 74% { opacity: 0; transform: scale(.4); } 77% { opacity: 1; transform: scale(1); } 83% { opacity: 0; transform: scale(1.6); } 100% { opacity: 0; } }
+
+  /* 5 · Rúbrica: niveles y criterios, y exportar a Excel */
+  .v5 .ly { animation-name: v5a; }
+  @keyframes v5a { 0%, 8% { transform: translateY(0); opacity: 1; } 44%, 94% { transform: translateY(-40%); opacity: 1; } 98% { transform: translateY(-40%); opacity: 0; } 99% { transform: translateY(0); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+  .v5 .xls { animation-name: xls; }
+  @keyframes xls { 0%, 52% { opacity: 0; transform: translate(-50%, 140%); } 60%, 90% { opacity: 1; transform: translate(-50%, 0); } 96%, 100% { opacity: 0; transform: translate(-50%, 140%); } }
+
   /* Datos + Classroom: dos tarjetas «bento» de la misma altura */
   .trust { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 96px; align-items: stretch; }
   .trust > div { background: rgba(248, 250, 252, .7); border: 1px solid rgba(226, 232, 240, .8); border-radius: 16px; padding: 28px; }
@@ -295,6 +362,7 @@
     .fg-phone { animation: none; transform: rotate(5deg); }
     .deco > *, .rise, .stage-in, .demo .scanline, .fg-notify .bell svg { animation: none !important; }
     .feat-list li, .feat-list .shot img { transition: none; }
+    .vs, .vs * { animation: none !important; } .feat-list .vs { transition: none; }
     .fg-lead .data { animation: none; background-size: 100% 100%; }
     .deco, .dot, .fg-phone-wrap { transform: none !important; }
   }
@@ -361,11 +429,11 @@
   <section class="wrap feats" id="app">
     <h2 class="fg-h2" data-i="whatTitle">Qué hace la app</h2>
     <ol class="feat-list">
-      <li><div class="shot"><img data-shot="plantilla-datos" src="help/img/es/plantilla-datos.jpg" alt="" loading="lazy" width="540" height="1168"></div><p data-i="f1">Crea la plantilla de tu examen: preguntas, opciones, respuestas correctas, penalización y nota máxima.</p></li>
-      <li><div class="shot"><img data-shot="imprimir" src="help/img/es/imprimir.jpg" alt="" loading="lazy" width="540" height="1168"></div><p data-i="f2">Genera e imprime la hoja de respuestas en PDF, con el nombre y el logotipo de tu centro.</p></li>
-      <li><div class="shot"><img data-shot="escanear" src="help/img/es/escanear.jpg" alt="" loading="lazy" width="540" height="1168"></div><p data-i="f3">Haz una foto a cada hoja: la app lee las marcas, calcula la nota y te deja revisarla antes de guardarla.</p></li>
-      <li><div class="shot"><img data-shot="resultados" src="help/img/es/resultados.jpg" alt="" loading="lazy" width="540" height="1168"></div><p data-i="f4">Consulta resultados por examen, por grupo y por alumno, con estadísticas por pregunta y progreso por criterio.</p></li>
-      <li><div class="shot"><img data-shot="rubrica" src="help/img/es/rubrica.jpg" alt="" loading="lazy" width="540" height="1168"></div><p data-i="f5">Evalúa también con rúbricas y exporta los resultados a Excel.</p></li>
+      <li><div class="shot"><div class="vs v1"><div class="ly"><img data-shot="plantilla-datos" src="help/img/es/plantilla-datos.jpg" alt="" loading="lazy" width="540" height="1168"></div><div class="ly"><img data-shot="plantilla-respuestas" src="help/img/es/plantilla-respuestas.jpg" alt="" loading="lazy" width="540" height="1168"><i class="tap t1" style="left:23.3%;top:33.7%"></i><i class="tap t2" style="left:46.3%;top:44.3%"></i><i class="tap t3" style="left:35.2%;top:54.8%"></i></div></div></div><p data-i="f1">Crea la plantilla de tu examen: preguntas, opciones, respuestas correctas, penalización y nota máxima.</p></li>
+      <li><div class="shot"><div class="vs v2"><div class="ly"><img data-shot="imprimir" src="help/img/es/imprimir.jpg" alt="" loading="lazy" width="540" height="1168"><i class="tap t1" style="left:50%;top:80.6%"></i></div><div class="paper"><svg viewBox="0 0 210 297" aria-hidden="true"><rect width="210" height="297" rx="3" fill="#fff"/><rect x="10" y="10" width="11" height="11" fill="#111"/><rect x="189" y="10" width="11" height="11" fill="#111"/><rect x="10" y="276" width="11" height="11" fill="#111"/><rect x="189" y="276" width="11" height="11" fill="#111"/><rect x="30" y="30" width="90" height="7" rx="2" fill="#cbd5e1"/><rect x="30" y="44" width="110" height="44" rx="3" fill="none" stroke="#cbd5e1" stroke-width="1.2"/><path d="M30 59h110M30 74h110" stroke="#e2e8f0" stroke-width="1.2"/><circle cx="155" cy="40" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="155" cy="51" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="155" cy="62" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="155" cy="73" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="155" cy="84" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="155" cy="95" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="166" cy="40" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="166" cy="51" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="166" cy="62" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="166" cy="73" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="166" cy="84" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="166" cy="95" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="177" cy="40" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="177" cy="51" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="177" cy="62" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="177" cy="73" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="177" cy="84" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="177" cy="95" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="188" cy="40" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="188" cy="51" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="188" cy="62" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="188" cy="73" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="188" cy="84" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="188" cy="95" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="40" cy="120" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="120" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="120" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="120" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="40" cy="135" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="135" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="135" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="135" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="40" cy="150" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="150" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="150" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="150" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="40" cy="165" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="165" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="165" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="165" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="40" cy="180" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="180" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="180" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="180" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="40" cy="195" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="195" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="195" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="195" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="40" cy="210" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="210" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="210" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="210" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="40" cy="225" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="225" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="225" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="225" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="40" cy="240" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="240" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="240" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="240" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="40" cy="255" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="255" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="255" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="255" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="120" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="120" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="120" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="120" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="135" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="135" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="135" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="135" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="150" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="150" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="150" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="150" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="165" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="165" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="165" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="165" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="180" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="180" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="180" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="180" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="195" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="195" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="195" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="195" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="210" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="210" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="210" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="210" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="225" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="225" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="225" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="225" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="240" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="240" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="240" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="240" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="255" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="255" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="255" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="255" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/></svg></div></div></div><p data-i="f2">Genera e imprime la hoja de respuestas en PDF, con el nombre y el logotipo de tu centro.</p></li>
+      <li><div class="shot"><div class="vs v3"><div class="ly"><img data-shot="escanear" src="help/img/es/escanear.jpg" alt="" loading="lazy" width="540" height="1168"><i class="tap t1" style="left:50%;top:80.5%"></i></div><div class="ly"><img data-shot="hoja-corregida" src="help/img/es/hoja-corregida.jpg" alt="" loading="lazy" width="540" height="1168"><i class="ring" style="left:83.5%;top:12.5%"></i></div><i class="scan"></i><i class="flash"></i></div></div><p data-i="f3">Haz una foto a cada hoja: la app lee las marcas, calcula la nota y te deja revisarla antes de guardarla.</p></li>
+      <li><div class="shot"><div class="vs v4"><div class="ly"><img data-shot="resultados" src="help/img/es/resultados.jpg" alt="" loading="lazy" width="540" height="1168"></div><div class="ly"><img data-shot="progreso" src="help/img/es/progreso.jpg" alt="" loading="lazy" width="540" height="1168"><i class="tap t1" style="left:71%;top:66%"></i></div></div></div><p data-i="f4">Consulta resultados por examen, por grupo y por alumno, con estadísticas por pregunta y progreso por criterio.</p></li>
+      <li><div class="shot"><div class="vs v5"><div class="ly"><img data-shot="rubrica" src="help/img/es/rubrica.jpg" alt="" loading="lazy" width="540" height="1168"></div><div class="xls"><b>X</b>FullGrader.xlsx<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div><p data-i="f5">Evalúa también con rúbricas y exporta los resultados a Excel.</p></li>
     </ol>
   </section>
 
@@ -742,6 +810,42 @@
   }, { passive: true });
   document.addEventListener('mouseleave', function () { stage.style.setProperty('--mx', 0); stage.style.setProperty('--my', 0); });
 })();
+</script>
+<script>
+  // Mini-vídeos de «Qué hace la app»: en ordenador se reproducen de uno en uno (1 → 5);
+  // en móvil, el que está en pantalla. Fuera de pantalla, todo quieto.
+  (function () {
+    var list = document.querySelector('.feat-list');
+    if (!list || !('IntersectionObserver' in window) || !Element.prototype.getAnimations) return;
+    var items = [].slice.call(list.children), DUR = 7000, idx = 0, timer = 0, seen = false;
+    var anims = function (li) { var v = li.querySelector('.vs'); return v ? v.getAnimations({ subtree: true }) : []; };
+    var stop = function (li) { li.classList.remove('on'); anims(li).forEach(function (a) { a.pause(); a.currentTime = 0; }); };
+    var start = function (li) { li.classList.add('on'); anims(li).forEach(function (a) { a.currentTime = 0; a.play(); }); };
+    var wide = window.matchMedia('(min-width: 901px)');
+    var stopAll = function () { clearTimeout(timer); items.forEach(stop); };
+    var next = function () {
+      clearTimeout(timer); items.forEach(stop);
+      if (!seen) return;
+      start(items[idx]);
+      timer = setTimeout(function () { idx = (idx + 1) % items.length; next(); }, DUR);
+    };
+    stopAll();
+    // Ordenador: secuencia y, al pasar el ratón, se reproduce esa tarjeta
+    new IntersectionObserver(function (es) {
+      if (!wide.matches) return;
+      seen = es[0].isIntersecting; seen ? next() : stopAll();
+    }, { threshold: 0.35 }).observe(list);
+    items.forEach(function (li, k) {
+      li.addEventListener('mouseenter', function () { if (wide.matches && seen && idx !== k) { idx = k; next(); } });
+    });
+    // Móvil: se mueve la tarjeta visible del carrusel
+    var io = new IntersectionObserver(function (es) {
+      if (wide.matches) return;
+      es.forEach(function (e) { e.isIntersecting ? start(e.target) : stop(e.target); });
+    }, { threshold: 0.6 });
+    items.forEach(function (li) { io.observe(li); });
+    wide.addEventListener && wide.addEventListener('change', function () { stopAll(); seen = false; });
+  })();
 </script>
 <script src="ui.js?v=20261113a"></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ecd0814faef9474b99f98e1efa2c1651"}'></script><!-- End Cloudflare Web Analytics -->
