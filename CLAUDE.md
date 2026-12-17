@@ -14,5 +14,6 @@
 - GitHub Pages con dominio `fullgrader.app` (no tocar `CNAME`). 9 idiomas: es, ca, gl, eu, en, de, fr, it, pt.
 - Estilos y scripts comunes: `topbar.css/js`, `ds.css`, `fg2026.css`, `ui.css`, `ui.js`. Al cambiarlos, subir el `?v=AAAAMMDDx` en todas las páginas.
 - Si se cambia `index.html`, regenerar las copias `ig/`, `x/` y `play/` (index.html + 4 líneas tras `<head>`: comentario, `<base href="/">`, canonical a `/` y `noindex`; sin la línea canonical original).
+- Imagen para compartir en redes: `share-hd.jpg` (2400×1260, español) y `share-hd-XX.jpg` en cada idioma. Las portadas `/ca/ /gl/ /eu/ /en/ /de/ /fr/ /it/ /pt/` son copias de `index.html` con su imagen y su idioma fijado (noindex). Si se cambia `index.html`, regenerarlas con `python3 tools/regenerar-idiomas.py`. Enlace a compartir según el idioma del post: `https://fullgrader.app/ca/`, etc.
 - No quitar el texto de Google Classroom de la portada (lo exige la verificación de Google).
 - Más detalle en el documento del proyecto «web-fullgrader-app.md».

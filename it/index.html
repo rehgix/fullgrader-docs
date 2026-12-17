@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="it" class="home">
+<head>
+<meta name="google-site-verification" content="2IF2tc4lpiZpyHavqlvCVm6vh7wjcTjzBhodV1yGQMA" />
+<meta charset="utf-8">
+<!-- Copia de la portada en it para compartir con su imagen. Se regenera con tools/regenerar-idiomas.py. -->
+<base href="/">
+<link rel="canonical" href="https://fullgrader.app/">
+<meta name="robots" content="noindex, follow">
+<script>try{localStorage.setItem('fullgrader-home-lang','it')}catch(e){}</script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FullGrader · Correggi i test a risposta multipla con la fotocamera del telefono</title>
+<meta name="description" content="Correggi i test a risposta multipla con la fotocamera del telefono, in pochi secondi e senza server.">
+<meta name="theme-color" content="#fffffe">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="apple-mobile-web-app-title" content="FullGrader">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FullGrader">
+<meta property="og:locale" content="it_IT">
+<meta property="og:title" content="FullGrader · Correggi i test a risposta multipla con la fotocamera del telefono">
+<meta property="og:description" content="Correggi i test a risposta multipla con la fotocamera del telefono, in pochi secondi e senza server.">
+<meta property="og:url" content="https://fullgrader.app/it/">
+<meta property="og:image" content="https://fullgrader.app/share-hd-it.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="FullGrader: correggi i test a risposta multipla con la fotocamera del telefono">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32">
+<link rel="icon" href="favicon-96.png" type="image/png" sizes="96x96">
+<link rel="icon" href="favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  /* =====================================================================
+     Portada 2026 · estilo «una sola pantalla»: fondo blanco plano,
+     titular enorme y ancho, gama de lilas y el móvil flotando.
+     Todo lo de aquí solo afecta a la portada (html.home).
+     ===================================================================== */
+
+  /* Paleta (la portada siempre en claro, también si el móvil está en modo oscuro) */
+  html.home, html.home:root {
+    color-scheme: light;
+    --white: #fffffe;
+    --l-900: #3730a3;   /* índigo profundo: hover y textos pequeños */
+    --l-700: #5b54e8;   /* lila de marca: el protagonista */
+    --l-500: #8b5cf6;   /* violeta vivo */
+    --l-400: #d8b4fe;   /* rosado-liloso */
+    --l-300: #c4b5fd;   /* lavanda */
+    --l-200: #ddd6fe;   /* lila claro */
+    --l-100: #ede9fe;   /* muy pálido */
+    --l-50:  #f5f3ff;
+    --ink-1: #18181b;
+    --ink-2: #3f3f46;
+    --ink-3: #71717a;
+    --case: #12112a;
+    --ease-out: cubic-bezier(.2, .8, .2, 1);
+    --spring: cubic-bezier(.3, 1.5, .5, 1);
+    /* lo que usan la barra y ds.css */
+    --z-bg: #fffffe; --z-bg-2: #f5f3ff; --z-card: #fffffe; --z-card-solid: #fffffe; --z-text: #18181b; --z-text-2: #3f3f46; --z-muted: #71717a;
+    --z-line: #ede9fe; --z-line-2: #ddd6fe; --z-accent: #5b54e8; --z-accent-soft: #f5f3ff; --z-on-accent: #fffffe;
+    --tb-bg: #fffffe; --tb-text: #18181b; --tb-muted: #52525b; --tb-border: transparent; --tb-accent: #3730a3;
+  }
+  @media (prefers-color-scheme: dark) {
+    html.home {
+      --z-bg: #fffffe; --z-bg-2: #f5f3ff; --z-card: #fffffe; --z-card-solid: #fffffe; --z-text: #18181b; --z-text-2: #3f3f46; --z-muted: #71717a;
+      --z-line: #ede9fe; --z-line-2: #ddd6fe; --z-accent: #5b54e8; --z-accent-soft: #f5f3ff; --z-on-accent: #fffffe;
+      --tb-bg: #fffffe; --tb-text: #18181b; --tb-muted: #52525b; --tb-border: transparent; --tb-accent: #3730a3;
+    }
+    html.home .soon-badge { color: #71717a; }
+    html.home .soon-badge .sb-name { color: #3f3f46; }
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  html.home body {
+    margin: 0; background: var(--white) !important; color: var(--ink-2) !important;
+    font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  html.home .topbar { background: color-mix(in srgb, var(--white) 92%, transparent) !important; border-bottom: 0 !important; }
+  html.home .topbar .brand img { box-shadow: none !important; }
+  a { color: var(--l-900); }
+  main { overflow-x: clip; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Pantalla principal ---------- */
+  .fg-hero {
+    min-height: calc(100svh - 58px);
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .92fr); gap: clamp(24px, 4vw, 64px);
+    align-items: center; padding-top: 24px; padding-bottom: 32px;
+  }
+  .fg-copy { max-width: 560px; }
+  .fg-hero h1 {
+    font-family: "Unbounded", "Geist", sans-serif; font-weight: 700;
+    font-size: clamp(30px, 3.5vw, 50px); line-height: 1.08; letter-spacing: -.03em;
+    color: var(--ink-1); margin: 0; text-wrap: balance; hyphens: manual;
+  }
+  .fg-hero h1 .hl { color: var(--l-700); }
+  .fg-lead { font-size: clamp(16.5px, 1.35vw, 19px); color: var(--ink-2); margin: 20px 0 0; max-width: 36ch; line-height: 1.5; }
+  .fg-lead .data { display: inline; color: var(--ink-1); font-weight: 600; padding: 0 .12em;
+    background: linear-gradient(transparent 46%, var(--l-200) 46%, var(--l-200) 84%, transparent 84%) no-repeat;
+    background-size: 0% 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone;
+    animation: fg-mark .9s var(--ease-out) .55s forwards; }
+  .fg-lead .lk { display: inline-block; width: .95em; height: .95em; margin: 0 .38em -.12em 0; background: var(--l-700);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10.5' width='16' height='11' rx='2.5'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center / contain no-repeat;
+            mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='10.5' width='16' height='11' rx='2.5'/%3E%3Cpath d='M8 10.5V7.5a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E") center / contain no-repeat; }
+  .fg-lead .first { display: block; margin-bottom: 6px; }
+  .fg-lead { max-width: 46ch !important; text-wrap: pretty; }
+  /* Frase de privacidad en su propio bloque «equilibrado»: si no cabe en una línea,
+     se parte en dos mitades parecidas (nunca queda «mòbil.» sola). */
+  .fg-lead .sec { display: block; text-wrap: balance; }
+  .fg-lead .nw { white-space: nowrap; }
+  @keyframes fg-mark { to { background-size: 100% 100%; } }
+  .fg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 30px; }
+  .play-badge { display: inline-block; line-height: 0; border-radius: 12px; transition: transform .35s var(--spring); }
+  .play-badge img { height: 52px; width: auto; display: block; }
+  html.home .play-badge:hover { transform: translateY(-3px) rotate(-1.5deg); filter: none; }
+
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  /* «▶ Veure com funciona» */
+  /* Recuadro «Avísame» con campanita: abre el formulario de Brevo en otra pestaña */
+  .fg-notify { display: inline-flex; align-items: center; gap: 14px; margin-top: 30px; padding: 12px 18px 12px 12px; border-radius: 16px; background: #5850ec; color: #fff !important; text-decoration: none; box-shadow: 0 10px 24px -12px rgba(88, 80, 236, .75); transition: background .2s, transform .3s var(--spring), box-shadow .2s; }
+  .fg-notify:hover { background: #3730a3; transform: translateY(-2px); box-shadow: 0 14px 28px -14px rgba(55, 48, 163, .8); }
+  .fg-notify:focus-visible { outline: 3px solid var(--l-300); outline-offset: 3px; }
+  .fg-notify .bell { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(255, 255, 255, .18); }
+  .fg-notify .bell svg { width: 21px; height: 21px; transform-origin: 50% 8%; }
+  .fg-notify:hover .bell svg { animation: fg-ring .9s ease-in-out; }
+  @keyframes fg-ring { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(14deg); } 30% { transform: rotate(-12deg); } 45% { transform: rotate(9deg); } 60% { transform: rotate(-6deg); } 75% { transform: rotate(3deg); } }
+  .fg-notify .txt { display: flex; flex-direction: column; gap: 1px; line-height: 1.25; text-align: left; }
+  .fg-notify b { font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+  .fg-notify small { font-size: 13px; font-weight: 500; color: rgba(255, 255, 255, .82); }
+  .fg-notify .go { flex: none; width: 15px; height: 15px; margin-left: 4px; opacity: .85; }
+  .fg-notify + .fg-actions { margin-top: 14px; }
+  .cta-box .fg-notify { margin-top: 26px; }
+  .cta-box .fg-notify + .fg-actions { margin-top: 14px; }
+  .fg-watch { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-size: 14.5px; font-weight: 600; color: var(--ink-2); text-decoration: none; }
+  .fg-watch .pl { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--l-100); transition: background .25s, transform .35s var(--spring); }
+  .fg-watch .pl svg { width: 9px; height: 9px; margin-left: 2px; fill: var(--l-900); }
+  .fg-watch:hover { color: var(--l-900); }
+  .fg-watch:hover .pl { background: var(--l-200); transform: scale(1.08); }
+
+  /* Píldora de novedades */
+  .fg-pill {
+    position: relative; display: inline-flex; flex-direction: column; gap: 2px; margin-top: 26px;
+    padding: 12px 64px 13px 18px; border-radius: 18px; background: var(--l-100);
+    text-decoration: none; color: var(--ink-1); max-width: 100%;
+    transition: background .3s var(--ease-out), transform .45s var(--spring);
+  }
+  .fg-pill .tag { font-size: 12.5px; font-weight: 600; color: var(--l-900); letter-spacing: .01em; }
+  .fg-pill .tag i { font-style: normal; display: inline-block; transition: transform .35s var(--spring); }
+  .fg-pill b { font-weight: 700; font-size: 16px; letter-spacing: -.01em; }
+  .fg-pill { margin-top: 34px; }
+  .fg-pill .peek { position: absolute; right: -14px; top: -16px; width: 52px; height: 52px; transform: rotate(12deg); transition: transform .5s var(--spring); }
+  .fg-pill:hover { background: var(--l-200); transform: translateY(-2px); }
+  .fg-pill:hover .tag i { transform: translate(2px, -2px); }
+  .fg-pill:hover .peek { transform: rotate(-6deg) translateY(-4px) scale(1.06); }
+
+  .fg-links { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-top: 26px; font-size: 14.5px; font-weight: 600; }
+  .fg-links a { color: var(--ink-2); text-decoration: none; position: relative; }
+  .fg-links a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px; background: var(--l-700); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease-out); }
+  .fg-links a:hover { color: var(--l-900); }
+  .fg-links a:hover::after { transform: scaleX(1); }
+
+  /* Escenario del móvil */
+  .stage { position: relative; display: flex; flex-direction: column; align-items: center; justify-self: center; --mx: 0; --my: 0; }
+  .stage::before { content: none !important; }
+  .fg-phone-wrap { position: relative; z-index: 2; transform: translate(calc(var(--mx) * 6px), calc(var(--my) * 6px)); transition: transform .6s var(--ease-out); }
+  .fg-phone {
+    --w: clamp(210px, calc((100svh - 230px) / 2.25), 290px);
+    width: var(--w); border-radius: calc(var(--w) * .15); background: var(--case); padding: calc(var(--w) * .035);
+    animation: fg-float-phone 7s ease-in-out infinite;
+    /* Sombra suave y difusa con un toque lila para despegarlo del fondo */
+    box-shadow: 0 34px 60px -22px rgba(55, 48, 163, .38), 0 16px 30px -18px rgba(91, 84, 232, .30), 0 2px 6px rgba(18, 17, 42, .08);
+  }
+  .fg-phone .screens { border-radius: calc(var(--w) * .118) !important; }
+  .fg-phone .scr { display: block; }
+  @keyframes fg-float-phone { 0%, 100% { transform: rotate(6deg) translateY(0); } 50% { transform: rotate(4.5deg) translateY(-10px); } }
+
+  .deco { position: absolute; z-index: 1; pointer-events: none; transform: translate(calc(var(--mx) * var(--d) * 1px), calc(var(--my) * var(--d) * 1px)); transition: transform .8s var(--ease-out); }
+  .deco > * { display: block; width: 100%; height: auto; animation: fg-float var(--t, 6s) ease-in-out var(--dl, 0s) infinite; }
+  .deco.front { z-index: 3; }
+  @keyframes fg-float { 0%, 100% { transform: translateY(0) rotate(var(--r0, 0deg)); } 50% { transform: translateY(var(--dy, -9px)) rotate(var(--r1, 4deg)); } }
+
+  .d-row   { width: clamp(118px, 13vw, 168px); right: -34%; top: -4%;  --d: 18; --t: 6.5s; --r0: 8deg; --r1: 3deg; }
+  .d-check { width: clamp(64px, 6.5vw, 86px);  left: -16%; top: 47%;  --d: 26; --t: 5.2s; --dl: -1s; --r0: -10deg; --r1: -2deg; --dy: -12px; }
+  .d-pencil{ width: clamp(70px, 7.5vw, 100px); left: -22%; top: 9%;   --d: 10; --t: 7.4s; --dl: -2s; --r0: -24deg; --r1: -16deg; }
+  .d-sheet { width: clamp(80px, 8.5vw, 112px); right: -18%; bottom: 14%; --d: 14; --t: 8s; --dl: -3s; --r0: 10deg; --r1: 16deg; }
+  .d-star  { width: 30px; right: -16%; top: 19%; --d: 34; --t: 4.6s; --r0: 0deg; --r1: 40deg; }
+  .dot { position: absolute; border-radius: 50%; z-index: 0; pointer-events: none; transform: translate(calc(var(--mx) * var(--d) * 1px), calc(var(--my) * var(--d) * 1px)); transition: transform .9s var(--ease-out); }
+  .dot.a { width: 16px; height: 16px; background: var(--l-200); left: -8%; top: 30%; --d: 40; }
+  .dot.b { width: 11px; height: 11px; background: var(--l-400); right: -9%; top: 44%; --d: 30; }
+  .dot.c { width: 20px; height: 20px; background: var(--l-100); left: 2%; bottom: 8%; --d: 22; }
+  .dot.e { width: 9px;  height: 9px;  background: var(--l-300); left: 30%; top: -3%; --d: 46; }
+
+  /* Etiqueta de nota (sale en el paso «Corrige») */
+  .stage .grade {
+    position: absolute; z-index: 4; right: -10%; top: 34%; display: flex; align-items: center;
+    background: var(--ok) !important; color: var(--white) !important; border: 0 !important; box-shadow: none !important;
+    -webkit-backdrop-filter: none; backdrop-filter: none;
+    font-family: "Unbounded", sans-serif; font-weight: 700 !important; font-size: 22px; letter-spacing: -.02em;
+    padding: 8px 16px; border-radius: 16px !important;
+  }
+  .stage .grade i { display: none; }
+
+  /* Línea de escaneo: barrido vertical suave y continuo en el paso «Escaneja» */
+  .stage[data-step="0"] .demo .scanline { animation: fg-sweep 1.5s ease-in-out .15s infinite alternate !important; }
+  @keyframes fg-sweep { 0% { top: 14%; opacity: .25; } 12% { opacity: 1; } 88% { opacity: 1; } 100% { top: 76%; opacity: .25; } }
+
+  /* Botones de pasos de la demo */
+  .demo-steps { margin-top: 30px !important; background: var(--white) !important; border: 1px solid #e5e7eb !important; box-shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 2px 6px -2px rgba(16, 24, 40, .08) !important; z-index: 3; }
+  .demo-steps button { color: var(--ink-3) !important; font-size: 12.5px !important; transition: background .25s, color .25s, transform .3s var(--spring) !important; }
+  .demo-steps button:hover { color: var(--l-900) !important; }
+  .demo-steps button[aria-pressed="true"] { background: var(--l-700) !important; color: var(--white) !important; }
+
+  /* Entrada escalonada */
+  .rise { animation: fg-rise .55s var(--ease-out) both; }
+  .rise:nth-child(1) { animation-delay: 0ms; }
+  .rise:nth-child(2) { animation-delay: 70ms; }
+  .rise:nth-child(3) { animation-delay: 140ms; }
+  .rise:nth-child(4) { animation-delay: 210ms; }
+  .rise:nth-child(5) { animation-delay: 280ms; }
+  @keyframes fg-rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  .stage-in { animation: fg-pop .7s var(--ease-out) .1s both; }
+  @keyframes fg-pop { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
+
+  /* ---------- Debajo de la primera pantalla ---------- */
+  .fg-h2 { font-family: "Unbounded", "Geist", sans-serif; font-weight: 700 !important; font-size: clamp(24px, 2.6vw, 34px) !important; line-height: 1.12; letter-spacing: -.03em !important; color: var(--ink-1) !important; margin: 0 0 32px !important; }
+  .feats { margin-top: 64px; scroll-margin-top: 16px; }
+
+  /* Los 5 pasos: tarjetas limpias (carrusel deslizable en tableta y móvil) */
+  .feat-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; counter-reset: f; }
+  .feat-list li {
+    counter-increment: f; display: flex; flex-direction: column; padding: 16px 16px 20px;
+    background: rgba(248, 250, 252, .8); border: 1px solid rgba(226, 232, 240, .7); border-radius: 16px;
+    transition: transform .3s var(--ease-out), box-shadow .3s var(--ease-out), border-color .3s var(--ease-out);
+  }
+  .feat-list li:hover { transform: translateY(-4px); border-color: #c7d2fe; box-shadow: 0 4px 10px -2px rgba(16, 24, 40, .08), 0 2px 4px -2px rgba(16, 24, 40, .05); }
+  .feat-list .shot { position: relative; height: 210px; overflow: hidden; margin: 0 0 16px; border-radius: 18px 18px 0 0; }
+  .feat-list .shot img { display: block; width: 100%; height: auto; border: 5px solid var(--case); border-bottom: 0; border-radius: 18px 18px 0 0; transform-origin: 50% 0; transition: transform .45s var(--ease-out); }
+  .feat-list .shot::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #e2e8f0; }
+  .feat-list li:hover .shot img { transform: scale(1.03); }
+  .feat-list p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink-2); display: flex; flex-direction: column; align-items: flex-start; }
+  .feat-list p::before { content: counter(f); display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--l-700); color: var(--white); font-weight: 700; font-size: 13.5px; margin: 0 0 10px; }
+
+  /* «Qué hace la app»: mini-vídeos hechos con las capturas reales (se traducen solas) */
+  .feat-list .vs { position: absolute; inset: 0; border: 5px solid var(--case); border-bottom: 0; border-radius: 18px 18px 0 0; overflow: hidden; background: #f8fafc; transform-origin: 50% 0; transition: transform .45s var(--ease-out); }
+  .feat-list li:hover .vs { transform: scale(1.03); }
+  .feat-list .shot .vs img { border: 0; border-radius: 0; transform: none; }
+  .feat-list .ly { position: absolute; left: 0; top: 0; width: 100%; will-change: transform, opacity; }
+  .feat-list .ly img { display: block; width: 100%; height: auto; }
+  .feat-list .ly + .ly { opacity: 0; }
+  .vs .tap { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; background: rgba(91, 84, 232, .35); box-shadow: 0 0 0 2px rgba(255, 255, 255, .9), 0 2px 8px rgba(18, 17, 42, .35); opacity: 0; pointer-events: none; }
+  .vs .scan { position: absolute; left: 6%; right: 6%; height: 3px; border-radius: 3px; background: #a78bfa; box-shadow: 0 0 14px 4px rgba(167, 139, 250, .7); opacity: 0; }
+  .vs .flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  .vs .ring { position: absolute; width: 22%; aspect-ratio: 1.6; margin: 0; border: 3px solid #16a34a; border-radius: 999px; box-shadow: 0 0 0 4px rgba(22, 163, 74, .18), 0 0 14px rgba(22, 163, 74, .45); opacity: 0; transform: translate(-50%, -50%); }
+  .vs .paper { position: absolute; left: 12%; width: 76%; bottom: 0; transform: translateY(110%); filter: drop-shadow(0 6px 14px rgba(18, 17, 42, .28)); }
+  .vs .paper svg { display: block; width: 100%; height: auto; }
+  .vs .xls { position: absolute; left: 50%; bottom: 12px; display: flex; align-items: center; gap: 8px; padding: 8px 12px 8px 8px; border-radius: 12px; background: #fff; box-shadow: 0 8px 22px -6px rgba(18, 17, 42, .35); font: 600 12px/1 "Geist", system-ui, sans-serif; color: #0f172a; white-space: nowrap; opacity: 0; transform: translate(-50%, 140%); }
+  .vs .xls b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 7px; background: #16a34a; color: #fff; font-size: 14px; }
+  .vs .xls svg { width: 14px; height: 14px; color: #16a34a; }
+
+  /* Se pausan fuera de pantalla (el JS añade .play cuando la tarjeta se ve) */
+  .vs *, .vs { animation-duration: 7s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.45, 0, .25, 1); animation-play-state: paused; }
+  .feat-list li.on { border-color: #c4b5fd; box-shadow: 0 0 0 3px rgba(139, 92, 246, .14), 0 8px 18px -8px rgba(91, 84, 232, .25); }
+
+  /* 1 · Plantilla: datos → respuestas correctas, toques en las burbujas */
+  .v1 .ly:nth-of-type(1) { animation-name: v1a; }
+  .v1 .ly:nth-of-type(2) { animation-name: v1b; }
+  @keyframes v1a { 0%, 8% { transform: translateY(0); opacity: 1; } 28% { transform: translateY(-14%); opacity: 1; } 34%, 100% { transform: translateY(-14%); opacity: 0; } }
+  @keyframes v1b { 0%, 28% { transform: translateY(0); opacity: 0; } 34%, 40% { transform: translateY(0); opacity: 1; } 50%, 92% { transform: translateY(-15%); opacity: 1; } 100% { transform: translateY(-15%); opacity: 0; } }
+  .v1 .t1 { animation-name: tapA; } .v1 .t2 { animation-name: tapB; } .v1 .t3 { animation-name: tapC; }
+  @keyframes tapA { 0%, 54% { opacity: 0; transform: scale(.4); } 57% { opacity: 1; transform: scale(1); } 62% { opacity: 0; transform: scale(1.5); } 100% { opacity: 0; } }
+  @keyframes tapB { 0%, 64% { opacity: 0; transform: scale(.4); } 67% { opacity: 1; transform: scale(1); } 72% { opacity: 0; transform: scale(1.5); } 100% { opacity: 0; } }
+  @keyframes tapC { 0%, 74% { opacity: 0; transform: scale(.4); } 77% { opacity: 1; transform: scale(1); } 82% { opacity: 0; transform: scale(1.5); } 100% { opacity: 0; } }
+
+  /* 2 · Imprimir: bajar hasta el botón, tocar y sale la hoja */
+  .v2 .ly { animation-name: v2a; }
+  @keyframes v2a { 0%, 10% { transform: translateY(0); opacity: 1; } 38%, 94% { transform: translateY(-48%); opacity: 1; } 98% { transform: translateY(-48%); opacity: 0; } 99% { transform: translateY(0); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+  .v2 .t1 { animation-name: tapP; }
+  @keyframes tapP { 0%, 42% { opacity: 0; transform: scale(.4); } 45% { opacity: 1; transform: scale(1); } 51% { opacity: 0; transform: scale(1.6); } 100% { opacity: 0; } }
+  .v2 .paper { animation-name: paper; }
+  @keyframes paper { 0%, 52% { transform: translateY(110%) rotate(0); } 64%, 92% { transform: translateY(6%) rotate(-2deg); } 98%, 100% { transform: translateY(110%) rotate(0); } }
+
+  /* 3 · Escanear: encuadrar, foto y nota corregida */
+  .v3 .ly:nth-of-type(1) { animation-name: v3a; }
+  .v3 .ly:nth-of-type(2) { animation-name: v3b; }
+  @keyframes v3a { 0%, 6% { transform: translateY(0); opacity: 1; } 18%, 54% { transform: translateY(-40%); opacity: 1; } 58%, 100% { transform: translateY(-40%); opacity: 0; } }
+  @keyframes v3b { 0%, 54% { opacity: 0; } 58%, 95% { opacity: 1; } 100% { opacity: 0; } }
+  .v3 .scan { animation-name: scan; }
+  @keyframes scan { 0%, 18% { top: 12%; opacity: 0; } 21% { opacity: 1; } 40% { top: 70%; opacity: 1; } 44%, 100% { top: 70%; opacity: 0; } }
+  .v3 .t1 { animation-name: tapS; }
+  @keyframes tapS { 0%, 44% { opacity: 0; transform: scale(.4); } 47% { opacity: 1; transform: scale(1); } 52% { opacity: 0; transform: scale(1.6); } 100% { opacity: 0; } }
+  .v3 .flash { animation-name: flash; }
+  @keyframes flash { 0%, 52% { opacity: 0; } 55% { opacity: .95; } 62%, 100% { opacity: 0; } }
+  .v3 .ring { animation-name: ring; }
+  @keyframes ring { 0%, 64% { opacity: 0; transform: translate(-50%, -50%) scale(1.6); } 70%, 90% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 95%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1); } }
+
+  /* 4 · Resultados: recorrer las estadísticas y pasar al progreso */
+  .v4 .ly:nth-of-type(1) { animation-name: v4a; }
+  .v4 .ly:nth-of-type(2) { animation-name: v4b; }
+  @keyframes v4a { 0%, 8% { transform: translateY(0); opacity: 1; } 40%, 48% { transform: translateY(-36%); opacity: 1; } 54%, 100% { transform: translateY(-36%); opacity: 0; } }
+  @keyframes v4b { 0%, 48% { transform: translateY(-6%); opacity: 0; } 54% { transform: translateY(-6%); opacity: 1; } 68%, 94% { transform: translateY(-30%); opacity: 1; } 100% { transform: translateY(-30%); opacity: 0; } }
+  .v4 .t1 { animation-name: tapR; }
+  @keyframes tapR { 0%, 74% { opacity: 0; transform: scale(.4); } 77% { opacity: 1; transform: scale(1); } 83% { opacity: 0; transform: scale(1.6); } 100% { opacity: 0; } }
+
+  /* 5 · Rúbrica: niveles y criterios, y exportar a Excel */
+  .v5 .ly { animation-name: v5a; }
+  @keyframes v5a { 0%, 8% { transform: translateY(0); opacity: 1; } 44%, 94% { transform: translateY(-40%); opacity: 1; } 98% { transform: translateY(-40%); opacity: 0; } 99% { transform: translateY(0); opacity: 0; } 100% { transform: translateY(0); opacity: 1; } }
+  .v5 .xls { animation-name: xls; }
+  @keyframes xls { 0%, 52% { opacity: 0; transform: translate(-50%, 140%); } 60%, 90% { opacity: 1; transform: translate(-50%, 0); } 96%, 100% { opacity: 0; transform: translate(-50%, 140%); } }
+
+  /* Datos + Classroom: dos tarjetas «bento» de la misma altura */
+  .trust { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 96px; align-items: stretch; }
+  .trust > div { background: rgba(248, 250, 252, .7); border: 1px solid rgba(226, 232, 240, .8); border-radius: 16px; padding: 28px; }
+  .trust .ico { width: 52px; height: 52px; border-radius: 16px; background: var(--l-700); display: grid; place-items: center; margin-bottom: 20px; transform: rotate(-6deg); box-shadow: 0 8px 18px -8px rgba(91, 84, 232, .6); }
+  .trust .gc .ico { background: var(--l-500); transform: rotate(6deg); box-shadow: 0 8px 18px -8px rgba(139, 92, 246, .6); }
+  .trust h2 { font-family: "Unbounded", "Geist", sans-serif; font-weight: 700 !important; font-size: clamp(20px, 2vw, 25px) !important; letter-spacing: -.03em !important; line-height: 1.2; color: var(--ink-1) !important; margin: 0 0 12px !important; }
+  .trust p { font-size: 16px; line-height: 1.65; color: var(--ink-2); margin: 0; }
+  .trust .gc .fine { margin-top: 16px; padding: 16px; background: #fff; border: 1px solid rgba(226, 232, 240, .7); border-radius: 12px; font-size: 12.5px; line-height: 1.6; color: #64748b; }
+
+  /* Cierre: bloque destacado con las tiendas */
+  .closing { padding: 88px 0 0; }
+  .cta-box { max-width: 880px; margin: 0 auto; text-align: center; padding: 48px 40px 40px; border-radius: 24px; border: 1px solid #e0e7ff; background: linear-gradient(to bottom, rgba(238, 242, 255, .6), #fff); }
+  .cta-box h2 { font-family: "Unbounded", "Geist", sans-serif; font-weight: 700; font-size: clamp(22px, 2.6vw, 32px); line-height: 1.15; letter-spacing: -.03em; color: var(--ink-1); margin: 0 auto; max-width: 20ch; text-wrap: balance; }
+  .cta-box .fg-actions { justify-content: center; margin-top: 26px; }
+  .cta-box .avail { margin: 30px auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 640px; }
+  .cta-box .avail span { padding: 4px 11px; border-radius: 999px; background: #fff; border: 1px solid #e2e8f0; font-size: 13px; font-weight: 600; color: #334155; }
+  .cta-box .avail .lbl { background: transparent; border-color: transparent; color: #64748b; font-weight: 500; padding-left: 0; }
+  .cta-box .dev { display: inline-flex; align-items: center; gap: 8px; margin: 12px 4px 0; padding: 6px 14px; border-radius: 999px; background: var(--l-100); color: var(--l-900); font-size: 13.5px; font-weight: 600; }
+  .cta-box .dev svg { width: 16px; height: 16px; fill: currentColor; }
+  .cta-box .legal { margin: 22px 0 0; font-size: 11.5px; color: #94a3b8; }
+
+  a:focus-visible, .play-badge:focus-visible { outline: 3px solid var(--l-700) !important; outline-offset: 3px; border-radius: 8px; }
+
+  /* ---------- Móvil y tableta ---------- */
+  @media (max-width: 900px) {
+    .fg-hero { grid-template-columns: 1fr; min-height: 0; padding-top: 32px; gap: 56px; text-align: left; }
+    .fg-copy { max-width: 600px; }
+    .fg-phone { --w: min(250px, 62vw); }
+    .stage { margin: 0 auto 8px; padding-top: 18px; }
+    /* Carrusel horizontal con imán (snap) */
+    .feat-list { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+      margin: 0 -24px; padding: 6px 24px 18px; scroll-padding: 0 24px; scrollbar-width: none; }
+    .feat-list::-webkit-scrollbar { display: none; }
+    .feat-list li { flex: 0 0 min(260px, 72vw); scroll-snap-align: start; }
+    .feat-list li:hover { transform: none; }
+    .trust { grid-template-columns: 1fr; gap: 16px; margin-top: 72px; }
+    .trust > div { padding: 24px; }
+    .cta-box { padding: 36px 20px 30px; }
+  }
+  @media (max-width: 480px) {
+    html.home body { font-size: 16px; }
+    .fg-hero h1 { font-size: clamp(27px, 7.6vw, 34px); }
+    .d-row { right: -4%; top: -3%; width: 100px; } .d-star { right: -6%; top: 16%; }
+ .d-pencil { left: -8%; width: 64px; } .d-check { left: -6%; width: 58px; } .d-sheet { right: -6%; width: 72px; }
+    .stage .grade { right: -4%; font-size: 18px; }
+    .fg-pill { padding-right: 52px; }
+    .play-badge img, .fg-actions .soon-badge { height: 48px; }
+  }
+  @media (max-width: 1180px) and (min-width: 901px) { .d-row { right: -20%; } }
+
+  /* Quien pide «reducir movimiento»: todo quieto */
+  @media (prefers-reduced-motion: reduce) {
+    .fg-phone { animation: none; transform: rotate(5deg); }
+    .deco > *, .rise, .stage-in, .demo .scanline, .fg-notify .bell svg { animation: none !important; }
+    .feat-list li, .feat-list .shot img { transition: none; }
+    .vs, .vs * { animation: none !important; } .feat-list .vs { transition: none; }
+    .fg-lead .data { animation: none; background-size: 100% 100%; }
+    .deco, .dot, .fg-phone-wrap { transform: none !important; }
+  }
+</style>
+<link rel="stylesheet" href="topbar.css">
+<link rel="stylesheet" href="ds.css?v=20261203a">
+<link rel="stylesheet" href="fg2026.css?v=20261025a">
+<link rel="stylesheet" href="ui.css?v=20261113a">
+</head>
+<body data-page="home" data-root="">
+<div class="topbar">
+  <div class="topbar-row">
+    <a class="brand" href="/" data-back><img src="icon.png" alt="" width="28" height="28"><span class="brand-name">FullGrader</span></a>
+    <label class="tb-seg tb-lang"><span data-pageword>Inicio</span><span class="tb-arrow" aria-hidden="true"></span><select id="pageSelect" aria-label="Páginas"></select></label>
+    <label class="tb-seg tb-lang"><span data-langword>Idioma</span><span class="tb-arrow" aria-hidden="true"></span><select id="langSelect" aria-label="Idioma"><option value="es">Español</option><option value="ca">Català</option><option value="gl">Galego</option><option value="eu">Euskara</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="it">Italiano</option><option value="pt">Português</option></select></label>
+  </div>
+</div>
+<main>
+  <section class="wrap fg-hero">
+    <div class="fg-copy">
+      <h1 class="rise" data-i="tagline">Corrige exámenes tipo test con la cámara del móvil, en segundos y sin servidores.</h1>
+      <p class="fg-lead rise" data-i="lead"></p>
+      <div class="rise">
+        <div class="fg-actions"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.fullgrader.app" target="_blank" rel="noopener"><img data-badge src="badges/GetItOnGooglePlay_Badge_Web_color_Spanish.svg" alt="Descárgala en Google Play" height="52"></a><span class="soon-badge"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span class="sb-txt"><span class="sb-top" data-i="soon">Próximamente</span><span class="sb-name">App Store</span></span></span></div>
+        <a class="fg-notify" href="https://f85ce99d.sibforms.com/serve/MUIFAGdONvu2Or3XUvZkQLkkwq7JVQWtMUESx0iELLF1ciH_cfYDXjxbQzK_j2yA-rfPDTi43lahtZKG3pTLS0mUB4jx42o1EiM5l70N1m1qs5Wk8_yIlKx9g9DCIgZogxpYuLfpQgJLM4h25E736nrnQ5ArJioUJAKXexv7ISx71DiRBJ3XB0UPxp_9wsU-9IS1Tt2uOEIvA0ygoA==" target="_blank" rel="noopener"><span class="bell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="txt"><b data-i="waitBtn">Avísame</b><small data-i="waitSub">cuando salga en App Store (iPhone y iPad)</small></span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="fg-watch" href="#app"><span class="pl" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M0 0l10 5-10 5z"/></svg></span><span data-i="watch">Ver cómo funciona</span></a>
+      </div>
+      <div class="rise"><a class="fg-pill" href="https://play.google.com/store/apps/details?id=com.fullgrader.app" target="_blank" rel="noopener">
+        <span class="tag"><span data-i="pillTag">Novedad</span> <i aria-hidden="true">↗</i></span>
+        <b data-i="pill">FullGrader ya está en Google Play</b>
+        <svg class="peek" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#c4b5fd"/><circle cx="26" cy="26" r="19" fill="#5b54e8"/><path d="M26 13.5c1 6.6 5.9 11.5 12.5 12.5-6.6 1-11.5 5.9-12.5 12.5-1-6.6-5.9-11.5-12.5-12.5 6.6-1 11.5-5.9 12.5-12.5z" fill="#fffffe"/></svg>
+      </a></div>
+    </div>
+
+    <div class="stage stage-in" id="stage">
+      <span class="dot a"></span><span class="dot b"></span><span class="dot c"></span><span class="dot e"></span>
+      <div class="deco d-pencil" aria-hidden="true"><svg viewBox="0 0 120 32"><rect x="20" y="4" width="78" height="24" rx="6" fill="#c4b5fd"/><rect x="20" y="4" width="78" height="8" rx="4" fill="#ddd6fe"/><path d="M98 4 L118 16 L98 28 Z" fill="#ede9fe"/><path d="M111 12 L118 16 L111 20 Z" fill="#3730a3"/><rect x="2" y="4" width="22" height="24" rx="8" fill="#d8b4fe"/></svg></div>
+      <div class="deco d-row front" aria-hidden="true"><svg viewBox="0 0 180 64"><rect width="180" height="64" rx="32" fill="#5b54e8"/><circle cx="36" cy="32" r="12" fill="none" stroke="#fffffe" stroke-width="3.5"/><circle cx="72" cy="32" r="12" fill="none" stroke="#fffffe" stroke-width="3.5"/><circle cx="108" cy="32" r="13.5" fill="#fffffe"/><circle cx="144" cy="32" r="12" fill="none" stroke="#fffffe" stroke-width="3.5"/></svg></div>
+      <div class="deco d-check front" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="40" fill="#8b5cf6"/><path d="M24 41l11 11 21-23" fill="none" stroke="#fffffe" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="deco d-sheet front" aria-hidden="true"><svg viewBox="0 0 100 120"><path d="M14 0h56l30 30v76a14 14 0 0 1-14 14H14A14 14 0 0 1 0 106V14A14 14 0 0 1 14 0z" fill="#ddd6fe"/><path d="M70 0v18a12 12 0 0 0 12 12h18z" fill="#c4b5fd"/><g fill="#fffffe"><circle cx="22" cy="50" r="7"/><circle cx="42" cy="50" r="7"/><circle cx="62" cy="50" r="7"/><circle cx="22" cy="72" r="7"/><circle cx="62" cy="72" r="7"/><circle cx="82" cy="72" r="7"/><circle cx="42" cy="94" r="7"/><circle cx="62" cy="94" r="7"/><circle cx="82" cy="94" r="7"/></g><g fill="#8b5cf6"><circle cx="82" cy="50" r="7"/><circle cx="42" cy="72" r="7"/><circle cx="22" cy="94" r="7"/></g></svg></div>
+      <div class="deco d-star front" aria-hidden="true"><svg viewBox="0 0 30 30"><path d="M15 0c1.6 8.2 6.8 13.4 15 15-8.2 1.6-13.4 6.8-15 15-1.6-8.2-6.8-13.4-15-15C8.2 13.4 13.4 8.2 15 0z" fill="#d8b4fe"/></svg></div>
+
+      <div class="fg-phone-wrap">
+        <div class="fg-phone demo" id="demo" aria-hidden="true">
+          <div class="screens">
+            <img class="scr" data-shot="escanear" src="help/img/es/escanear.jpg" alt="" width="540" height="1168">
+            <img class="scr on" data-shot="hoja-corregida" src="help/img/es/hoja-corregida.jpg" alt="" width="540" height="1168">
+            <img class="scr" data-shot="resultados" src="help/img/es/resultados.jpg" alt="" width="540" height="1168" loading="lazy">
+            <img class="scr" data-shot="progreso" src="help/img/es/progreso.jpg" alt="" width="540" height="1168" loading="lazy">
+            <span class="scanline"></span><span class="tap"></span><span class="flash"></span>
+          </div>
+        </div>
+        <div class="grade" aria-hidden="true"><i></i>8.50</div>
+      </div>
+      <div class="demo-steps" role="group">
+        <button type="button" data-step="0" data-i="d1">Escanea</button>
+        <button type="button" data-step="1" data-i="d2">Corrige</button>
+        <button type="button" data-step="2" data-i="d3">Resultados</button>
+        <button type="button" data-step="3" data-i="d4">Progreso</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap feats" id="app">
+    <h2 class="fg-h2" data-i="whatTitle">Qué hace la app</h2>
+    <ol class="feat-list">
+      <li><div class="shot"><div class="vs v1"><div class="ly"><img data-shot="plantilla-datos" src="help/img/es/plantilla-datos.jpg" alt="" loading="lazy" width="540" height="1168"></div><div class="ly"><img data-shot="plantilla-respuestas" src="help/img/es/plantilla-respuestas.jpg" alt="" loading="lazy" width="540" height="1168"><i class="tap t1" style="left:23.3%;top:33.7%"></i><i class="tap t2" style="left:46.3%;top:44.3%"></i><i class="tap t3" style="left:35.2%;top:54.8%"></i></div></div></div><p data-i="f1">Crea la plantilla de tu examen: preguntas, opciones, respuestas correctas, penalización y nota máxima.</p></li>
+      <li><div class="shot"><div class="vs v2"><div class="ly"><img data-shot="imprimir" src="help/img/es/imprimir.jpg" alt="" loading="lazy" width="540" height="1168"><i class="tap t1" style="left:50%;top:80.6%"></i></div><div class="paper"><svg viewBox="0 0 210 297" aria-hidden="true"><rect width="210" height="297" rx="3" fill="#fff"/><rect x="10" y="10" width="11" height="11" fill="#111"/><rect x="189" y="10" width="11" height="11" fill="#111"/><rect x="10" y="276" width="11" height="11" fill="#111"/><rect x="189" y="276" width="11" height="11" fill="#111"/><rect x="30" y="30" width="90" height="7" rx="2" fill="#cbd5e1"/><rect x="30" y="44" width="110" height="44" rx="3" fill="none" stroke="#cbd5e1" stroke-width="1.2"/><path d="M30 59h110M30 74h110" stroke="#e2e8f0" stroke-width="1.2"/><circle cx="155" cy="40" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="155" cy="51" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="155" cy="62" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="155" cy="73" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="155" cy="84" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="155" cy="95" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="166" cy="40" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="166" cy="51" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="166" cy="62" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="166" cy="73" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="166" cy="84" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="166" cy="95" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="177" cy="40" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="177" cy="51" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="177" cy="62" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="177" cy="73" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="177" cy="84" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="177" cy="95" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="188" cy="40" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="188" cy="51" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="188" cy="62" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="188" cy="73" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="188" cy="84" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="188" cy="95" r="3.6" fill="none" stroke="#64748b" stroke-width="1"/><circle cx="40" cy="120" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="120" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="120" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="120" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="40" cy="135" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="135" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="135" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="135" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="40" cy="150" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="150" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="150" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="150" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="40" cy="165" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="165" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="165" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="165" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="40" cy="180" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="180" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="180" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="180" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="40" cy="195" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="195" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="195" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="195" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="40" cy="210" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="210" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="210" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="210" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="40" cy="225" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="225" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="225" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="225" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="40" cy="240" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="240" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="240" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="240" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="40" cy="255" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="53" cy="255" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="66" cy="255" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="79" cy="255" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="120" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="120" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="120" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="120" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="135" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="135" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="135" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="135" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="150" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="150" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="150" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="150" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="165" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="165" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="165" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="165" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="180" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="180" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="180" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="180" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="195" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="195" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="195" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="195" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="210" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="210" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="210" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="210" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="225" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="225" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="225" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="225" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="240" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="240" r="4.6" fill="#12112a" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="240" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="240" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="125" cy="255" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="138" cy="255" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="151" cy="255" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/><circle cx="164" cy="255" r="4.6" fill="none" stroke="#64748b" stroke-width="1.1"/></svg></div></div></div><p data-i="f2">Genera e imprime la hoja de respuestas en PDF, con el nombre y el logotipo de tu centro.</p></li>
+      <li><div class="shot"><div class="vs v3"><div class="ly"><img data-shot="escanear" src="help/img/es/escanear.jpg" alt="" loading="lazy" width="540" height="1168"><i class="tap t1" style="left:50%;top:80.5%"></i></div><div class="ly"><img data-shot="hoja-corregida" src="help/img/es/hoja-corregida.jpg" alt="" loading="lazy" width="540" height="1168"><i class="ring" style="left:83.5%;top:12.5%"></i></div><i class="scan"></i><i class="flash"></i></div></div><p data-i="f3">Haz una foto a cada hoja: la app lee las marcas, calcula la nota y te deja revisarla antes de guardarla.</p></li>
+      <li><div class="shot"><div class="vs v4"><div class="ly"><img data-shot="resultados" src="help/img/es/resultados.jpg" alt="" loading="lazy" width="540" height="1168"></div><div class="ly"><img data-shot="progreso" src="help/img/es/progreso.jpg" alt="" loading="lazy" width="540" height="1168"><i class="tap t1" style="left:71%;top:66%"></i></div></div></div><p data-i="f4">Consulta resultados por examen, por grupo y por alumno, con estadísticas por pregunta y progreso por criterio.</p></li>
+      <li><div class="shot"><div class="vs v5"><div class="ly"><img data-shot="rubrica" src="help/img/es/rubrica.jpg" alt="" loading="lazy" width="540" height="1168"></div><div class="xls"><b>X</b>FullGrader.xlsx<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v9M4 7l4 4 4-4M3 14h10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div></div><p data-i="f5">Evalúa también con rúbricas y exporta los resultados a Excel.</p></li>
+    </ol>
+  </section>
+
+  <section class="wrap trust">
+    <div class="data">
+      <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fffffe" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10.5" width="16" height="11" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div>
+      <h2 data-i="dataTitle">Tus datos son tuyos</h2>
+      <p data-i="data1">Alumnos, notas y fotos se guardan únicamente en tu dispositivo. FullGrader no tiene cuentas de usuario ni publicidad. Puedes guardar copias de seguridad cifradas con contraseña y bloquear la app con huella, reconocimiento facial o PIN.</p>
+    </div>
+    <div class="gc">
+      <div class="ico" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fffffe" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="9.5" r="2.2"/><path d="M8.5 14.5a3.8 3.8 0 0 1 7 0"/></svg></div>
+      <h2 data-i="gcTitle">Conexión opcional con Google Classroom</h2>
+      <p data-i="gc1">Si tú lo pides, FullGrader puede importar la lista de alumnos de un grupo de Classroom y enviar las notas de un examen como borrador. Para ello pide a Google estos permisos: ver tus cursos, ver las listas de alumnos y crear una tarea con notas.</p>
+      <p class="fine" data-i="gc2">Solo se usan para esas dos acciones. Los datos que llegan de Google no salen de tu móvil, no se guardan en ningún servidor ni se comparten con nadie. El uso que hace FullGrader de la información recibida de las API de Google cumple la Política de datos de usuario de los servicios de API de Google, incluidos los requisitos de uso limitado.</p>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <div class="cta-box">
+      <h2 data-i="closeTitle">Empieza a corregir en segundos</h2>
+      <div class="fg-actions"><a class="play-badge" href="https://play.google.com/store/apps/details?id=com.fullgrader.app" target="_blank" rel="noopener"><img data-badge src="badges/GetItOnGooglePlay_Badge_Web_color_Spanish.svg" alt="Descárgala en Google Play" height="52"></a><span class="soon-badge"><svg class="sb-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span class="sb-txt"><span class="sb-top" data-i="soon">Próximamente</span><span class="sb-name">App Store</span></span></span></div>
+        <a class="fg-notify" href="https://f85ce99d.sibforms.com/serve/MUIFAGdONvu2Or3XUvZkQLkkwq7JVQWtMUESx0iELLF1ciH_cfYDXjxbQzK_j2yA-rfPDTi43lahtZKG3pTLS0mUB4jx42o1EiM5l70N1m1qs5Wk8_yIlKx9g9DCIgZogxpYuLfpQgJLM4h25E736nrnQ5ArJioUJAKXexv7ISx71DiRBJ3XB0UPxp_9wsU-9IS1Tt2uOEIvA0ygoA==" target="_blank" rel="noopener"><span class="bell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span><span class="txt"><b data-i="waitBtn">Avísame</b><small data-i="waitSub">cuando salga en App Store (iPhone y iPad)</small></span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <div class="avail"><span class="lbl" data-i="availLbl">Disponible en 9 idiomas</span><span lang="es">Castellano</span><span lang="ca">Català</span><span lang="gl">Galego</span><span lang="eu">Euskara</span><span lang="en">English</span><span lang="de">Deutsch</span><span lang="fr">Français</span><span lang="it">Italiano</span><span lang="pt">Português</span></div>
+      <span class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22A11.4 11.4 0 0 0 12 8.08c-1.78 0-3.46.38-4.92 1.06L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span data-i="devices">Móviles y tabletas Android</span></span>
+      <span class="dev"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg><span data-i="devicesIos">iPhone y iPad (próximamente)</span></span>
+      <p class="legal" data-i="gpLegal">Google Play y el logotipo de Google Play son marcas de Google LLC. Apple, el logotipo de Apple y App Store son marcas de Apple Inc., registradas en EE. UU. y otros países.</p>
+    </div>
+  </section>
+</main>
+<footer class="fg-foot"><div class="fg-foot-in"><a class="ff-brand" href="/"><img src="icon.png" alt="" width="24" height="24"><span>FullGrader</span></a><nav class="ff-links" aria-label="Legal"><a href="privacy/" data-nav="privacy">Privacidad</a><span aria-hidden="true">·</span><a href="terms/" data-nav="terms">Condiciones</a><span aria-hidden="true">·</span><a href="contact/" data-nav="contact">Contacto</a></nav><div class="ff-soc"><a href="https://www.instagram.com/FullGrader/" target="_blank" rel="noopener" aria-label="Instagram @FullGrader"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a><a href="https://x.com/FullGrader" target="_blank" rel="noopener" aria-label="X @FullGrader"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>X</span></a></div></div></footer>
+
+
+<script src="topbar.js?v=20261113c"></script>
+<script>
+(function () {
+  var T = {
+    es: {
+      closeTitle: 'Empieza a corregir en segundos', availLbl: 'Disponible en 9 idiomas', devices: 'Móviles y tabletas Android', devicesIos: 'iPhone y iPad (próximamente)',
+      watch: 'Ver cómo funciona', waitBtn: 'Avísame', waitSub: 'cuando salga en App Store (iPhone y iPad)',
+      pillTag: 'Novedad', pill: 'FullGrader ya está en Google Play',
+      lead: 'Hecha por docentes, para docentes. Los datos de tu alumnado nunca salen de tu móvil.',
+      gpLegal: 'Google Play y el logotipo de Google Play son marcas de Google LLC. Apple, el logotipo de Apple y App Store son marcas de Apple Inc., registradas en EE. UU. y otros países.',
+      getPlay: 'Descárgala en Google Play',
+      soon: 'Próximamente',
+      d1: 'Escanea', d2: 'Corrige', d3: 'Resultados', d4: 'Progreso',
+      title: 'FullGrader · Corrige exámenes tipo test con la cámara del móvil',
+      tagline: 'Corrige exámenes tipo test con la cámara del móvil, en segundos y sin servidores.',
+      help: 'Tutorial', privacy: 'Política de privacidad',
+      whatTitle: 'Qué hace la app',
+      f1: 'Crea la plantilla de tu examen: preguntas, opciones, respuestas correctas, penalización y nota máxima.',
+      f2: 'Genera e imprime la hoja de respuestas en PDF, con el nombre y el logotipo de tu centro.',
+      f3: 'Haz una foto a cada hoja: la app lee las marcas, calcula la nota y te deja revisarla antes de guardarla.',
+      f4: 'Consulta resultados por examen, por grupo y por alumno, con estadísticas por pregunta y progreso por criterio.',
+      f5: 'Evalúa también con rúbricas y exporta los resultados a Excel.',
+      gcTitle: 'Conexión opcional con Google Classroom',
+      gc1: 'Si tú lo pides, FullGrader puede importar la lista de alumnos de un grupo de Classroom y enviar las notas de un examen como borrador. Para ello pide a Google estos permisos: ver tus cursos, ver las listas de alumnos y crear una tarea con notas.',
+      gc2: 'Solo se usan para esas dos acciones. Los datos que llegan de Google no salen de tu móvil, no se guardan en ningún servidor ni se comparten con nadie. El uso que hace FullGrader de la información recibida de las API de Google cumple la Política de datos de usuario de los servicios de API de Google, incluidos los requisitos de uso limitado.',
+      dataTitle: 'Tus datos son tuyos',
+      data1: 'Alumnos, notas y fotos se guardan únicamente en tu dispositivo. FullGrader no tiene cuentas de usuario ni publicidad. Puedes guardar copias de seguridad cifradas con contraseña y bloquear la app con huella, reconocimiento facial o PIN.',
+      privacyFull: 'Leer la política de privacidad',
+      langs: 'Disponible en castellano, català, galego, euskara, English, Deutsch, français, italiano y português. Funciona en móviles y tabletas Android.'
+    },
+    ca: {
+      closeTitle: 'Comença a corregir en segons', availLbl: 'Disponible en 9 idiomes', devices: 'Mòbils i tauletes Android', devicesIos: 'iPhone i iPad (properament)',
+      watch: 'Veure com funciona', waitBtn: 'Avisa’m', waitSub: 'quan surti a l’App Store (iPhone i iPad)',
+      pillTag: 'Novetat', pill: 'FullGrader ja és a Google Play',
+      lead: 'Feta per docents, per a docents. Les dades del teu alumnat no surten mai del teu mòbil.',
+      gpLegal: 'Google Play i el logotip de Google Play són marques de Google LLC. Apple, el logotip d’Apple i App Store són marques d’Apple Inc., registrades als EUA i en altres països.',
+      getPlay: 'Descarrega-la a Google Play',
+      soon: 'Properament',
+      d1: 'Escaneja', d2: 'Corregeix', d3: 'Resultats', d4: 'Progrés',
+      title: 'FullGrader · Corregeix exàmens tipus test amb la càmera del mòbil',
+      tagline: 'Corregeix exàmens tipus test amb la càmera del mòbil, en segons i sense servidors.',
+      help: 'Tutorial', privacy: 'Política de privadesa',
+      whatTitle: 'Què fa l’app',
+      f1: 'Crea la plantilla del teu examen: preguntes, opcions, respostes correctes, penalització i nota màxima.',
+      f2: 'Genera i imprimeix el full de respostes en PDF, amb el nom i el logotip del teu centre.',
+      f3: 'Fes una foto a cada full: l’app llegeix les marques, calcula la nota i et deixa revisar-la abans de desar-la.',
+      f4: 'Consulta resultats per examen, per grup i per alumne, amb estadístiques per pregunta i progrés per criteri.',
+      f5: 'Avalua també amb rúbriques i exporta els resultats a Excel.',
+      gcTitle: 'Connexió opcional amb Google Classroom',
+      gc1: 'Si ho demanes tu, FullGrader pot importar la llista d’alumnes d’una classe de Classroom i enviar les notes d’un examen com a esborrany. Per això demana a Google aquests permisos: veure els teus cursos, veure les llistes d’alumnes i crear una tasca amb notes.',
+      gc2: 'Només s’utilitzen per a aquestes dues accions. Les dades que arriben de Google no surten del teu mòbil, no es desen en cap servidor ni es comparteixen amb ningú. L’ús que fa FullGrader de la informació rebuda de les API de Google compleix la Política de dades d’usuari dels serveis d’API de Google, inclosos els requisits d’ús limitat.',
+      dataTitle: 'Les teves dades són teves',
+      data1: 'Alumnes, notes i fotos es desen únicament al teu dispositiu. FullGrader no té comptes d’usuari ni publicitat. Pots desar còpies de seguretat xifrades amb contrasenya i bloquejar l’app amb empremta, reconeixement facial o PIN.',
+      privacyFull: 'Llegir la política de privadesa',
+      langs: 'Disponible en castellà, català, gallec, basc, anglès, alemany, francès, italià i portuguès. Funciona en mòbils i tauletes Android.'
+    },
+    gl: {
+      closeTitle: 'Comeza a corrixir en segundos', availLbl: 'Dispoñible en 9 idiomas', devices: 'Móbiles e tabletas Android', devicesIos: 'iPhone e iPad (proximamente)',
+      watch: 'Ver como funciona', waitBtn: 'Avísame', waitSub: 'cando saia na App Store (iPhone e iPad)',
+      pillTag: 'Novidade', pill: 'FullGrader xa está en Google Play',
+      lead: 'Feita por docentes, para docentes. Os datos do teu alumnado nunca saen do teu móbil.',
+      gpLegal: 'Google Play e o logotipo de Google Play son marcas de Google LLC. Apple, o logotipo de Apple e App Store son marcas de Apple Inc., rexistradas nos EUA e noutros países.',
+      getPlay: 'Descárgaa en Google Play',
+      soon: 'Proximamente',
+      d1: 'Escanea', d2: 'Corrixe', d3: 'Resultados', d4: 'Progreso',
+      title: 'FullGrader · Corrixe exames tipo test coa cámara do móbil',
+      tagline: 'Corrixe exames tipo test coa cámara do móbil, en segundos e sen servidores.',
+      help: 'Titorial', privacy: 'Política de privacidade',
+      whatTitle: 'Que fai a app',
+      f1: 'Crea o modelo do teu exame: preguntas, opcións, respostas correctas, penalización e nota máxima.',
+      f2: 'Xera e imprime a folla de respostas en PDF, co nome e o logotipo do teu centro.',
+      f3: 'Fai unha foto a cada folla: a app le as marcas, calcula a nota e déixache revisala antes de gardala.',
+      f4: 'Consulta resultados por exame, por grupo e por alumno, con estatísticas por pregunta e progreso por criterio.',
+      f5: 'Avalía tamén con rúbricas e exporta os resultados a Excel.',
+      gcTitle: 'Conexión opcional con Google Classroom',
+      gc1: 'Se ti o pides, FullGrader pode importar a lista de alumnos dunha clase de Classroom e enviar as notas dun exame como borrador. Para iso pide a Google estes permisos: ver os teus cursos, ver as listas de alumnos e crear unha tarefa con notas.',
+      gc2: 'Só se usan para esas dúas accións. Os datos que chegan de Google non saen do teu móbil, non se gardan en ningún servidor nin se comparten con ninguén. O uso que fai FullGrader da información recibida das API de Google cumpre a Política de datos de usuario dos servizos de API de Google, incluídos os requisitos de uso limitado.',
+      dataTitle: 'Os teus datos son teus',
+      data1: 'Alumnos, notas e fotos gárdanse unicamente no teu dispositivo. FullGrader non ten contas de usuario nin publicidade. Podes gardar copias de seguridade cifradas con contrasinal e bloquear a app con pegada, recoñecemento facial ou PIN.',
+      privacyFull: 'Ler a política de privacidade',
+      langs: 'Dispoñible en castelán, catalán, galego, éuscaro, inglés, alemán, francés, italiano e portugués. Funciona en móbiles e tabletas Android.'
+    },
+    eu: {
+      closeTitle: 'Hasi segundotan zuzentzen', availLbl: '9 hizkuntzatan eskuragarri', devices: 'Android mugikor eta tabletak', devicesIos: 'iPhone eta iPad (laster)',
+      watch: 'Ikusi nola dabilen', waitBtn: 'Abisatu', waitSub: 'App Storen ateratzean (iPhone eta iPad)',
+      pillTag: 'Berria', pill: 'FullGrader Google Play-n dago jada',
+      lead: 'Irakasleek irakasleentzat egina. Zure ikasleen datuak ez dira inoiz zure mugikorretik ateratzen.',
+      gpLegal: 'Google Play eta Google Play logotipoa Google LLC-ren markak dira. Apple, Apple logotipoa eta App Store Apple Inc.-en markak dira, AEBn eta beste herrialde batzuetan erregistratuak.',
+      getPlay: 'Deskargatu Google Play-n',
+      soon: 'Laster',
+      d1: 'Eskaneatu', d2: 'Zuzendu', d3: 'Emaitzak', d4: 'Aurrerapena',
+      title: 'FullGrader · Zuzendu test motako azterketak telefonoaren kamerarekin',
+      tagline: 'Zuzendu test motako azterketak telefonoaren kamerarekin, segundo gutxitan eta zerbitzaririk gabe.',
+      help: 'Tutoriala', privacy: 'Pribatutasun-politika',
+      whatTitle: 'Zer egiten du aplikazioak',
+      f1: 'Sortu zure azterketaren txantiloia: galderak, aukerak, erantzun zuzenak, zigorra eta gehieneko nota.',
+      f2: 'Sortu eta inprimatu erantzun-orria PDF formatuan, zure ikastetxearen izena eta logotipoarekin.',
+      f3: 'Atera argazki bat orri bakoitzari: aplikazioak markak irakurtzen ditu, nota kalkulatzen du eta gorde aurretik berrikusten uzten dizu.',
+      f4: 'Kontsultatu emaitzak azterketaka, taldeka eta ikasleka, galdera bakoitzeko estatistikekin eta irizpideen araberako aurrerapenarekin.',
+      f5: 'Ebaluatu errubrikekin ere, eta esportatu emaitzak Excelera.',
+      gcTitle: 'Google Classroom-ekin aukerako konexioa',
+      gc1: 'Zuk eskatuta, FullGrader-ek Classroom-eko talde bateko ikasleen zerrenda inporta dezake eta azterketa baten notak zirriborro gisa bidali. Horretarako, Googleri baimen hauek eskatzen dizkio: zure ikastaroak ikustea, ikasleen zerrendak ikustea eta notak dituen zeregin bat sortzea.',
+      gc2: 'Bi ekintza horietarako soilik erabiltzen dira. Googletik datozen datuak ez dira zure telefonotik ateratzen, ez dira inongo zerbitzarietan gordetzen eta ez dira inorekin partekatzen. FullGrader-ek Google API-etatik jasotako informazioarekin egiten duen erabilerak Google API Zerbitzuen Erabiltzaile Datuen Politika betetzen du, erabilera mugatuaren betekizunak barne.',
+      dataTitle: 'Zure datuak zureak dira',
+      data1: 'Ikasleak, notak eta argazkiak zure gailuan soilik gordetzen dira. FullGrader-ek ez du erabiltzaile-konturik ez publizitaterik. Pasahitzarekin zifratutako babeskopiak gorde ditzakezu eta aplikazioa hatz-markarekin, aurpegi-ezagutzarekin edo PINarekin blokeatu.',
+      privacyFull: 'Irakurri pribatutasun-politika',
+      langs: 'Eskuragarri gaztelaniaz, katalanez, galizieraz, euskaraz, ingelesez, alemanez, frantsesez, italieraz eta portugesez. Android mugikor eta tabletetan funtzionatzen du.'
+    },
+    en: {
+      closeTitle: 'Start grading in seconds', availLbl: 'Available in 9 languages', devices: 'Android phones and tablets', devicesIos: 'iPhone and iPad (coming soon)',
+      watch: 'See how it works', waitBtn: 'Notify me', waitSub: 'when it launches on the App Store (iPhone and iPad)',
+      pillTag: 'What’s new', pill: 'FullGrader is now on Google Play',
+      lead: 'Made by teachers, for teachers. Your students’ data never leaves your phone.',
+      gpLegal: 'Google Play and the Google Play logo are trademarks of Google LLC. Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.',
+      getPlay: 'Get it on Google Play',
+      soon: 'Coming soon',
+      d1: 'Scan', d2: 'Grade', d3: 'Results', d4: 'Progress',
+      title: 'FullGrader · Grade multiple-choice tests with your phone camera',
+      tagline: 'Grade multiple-choice tests with your phone camera, in seconds and with no servers.',
+      help: 'Tutorial', privacy: 'Privacy policy',
+      whatTitle: 'What the app does',
+      f1: 'Build your test template: questions, options, correct answers, penalty and maximum grade.',
+      f2: 'Generate and print the answer sheet as a PDF, with your school’s name and logo.',
+      f3: 'Take a photo of each sheet: the app reads the marks, works out the grade and lets you check it before saving.',
+      f4: 'See results by test, by class and by student, with per-question statistics and progress by criterion.',
+      f5: 'Assess with rubrics too, and export the results to Excel.',
+      gcTitle: 'Optional connection with Google Classroom',
+      gc1: 'Only when you ask, FullGrader can import the student list of a Classroom class and send a test’s grades as drafts. To do so it asks Google for these permissions: view your courses, view class rosters, and create an assignment with grades.',
+      gc2: 'They are used only for those two actions. Data received from Google never leaves your phone, is not stored on any server and is not shared with anyone. FullGrader’s use and transfer of information received from Google APIs adheres to the Google API Services User Data Policy, including the Limited Use requirements.',
+      dataTitle: 'Your data is yours',
+      data1: 'Students, grades and photos are stored only on your device. FullGrader has no user accounts and no ads. You can save backups encrypted with a password and lock the app with fingerprint, face recognition or a PIN.',
+      privacyFull: 'Read the privacy policy',
+      langs: 'Available in Spanish, Catalan, Galician, Basque, English, German, French, Italian and Portuguese. Works on Android phones and tablets.'
+    },
+    de: {
+      closeTitle: 'Korrigiere in Sekunden', availLbl: 'In 9 Sprachen verfügbar', devices: 'Android-Handys und -Tablets', devicesIos: 'iPhone und iPad (demnächst)',
+      watch: 'So funktioniert’s', waitBtn: 'Benachrichtige mich', waitSub: 'wenn sie im App Store erscheint (iPhone und iPad)',
+      pillTag: 'Neu', pill: 'FullGrader ist jetzt bei Google Play',
+      lead: 'Von Lehrkräften für Lehrkräfte gemacht. Die Daten deiner Schüler/innen verlassen nie dein Handy.',
+      gpLegal: 'Google Play und das Google Play-Logo sind Marken von Google LLC. Apple, das Apple-Logo und App Store sind Marken von Apple Inc., die in den USA und weiteren Ländern eingetragen sind.',
+      getPlay: 'Jetzt bei Google Play',
+      soon: 'Demnächst',
+      d1: 'Scannen', d2: 'Korrigieren', d3: 'Ergebnisse', d4: 'Fortschritt',
+      title: 'FullGrader · Multiple-Choice-Prüfungen mit der Handykamera korrigieren',
+      tagline: 'Korrigiere Multiple-Choice-Prüfungen mit der Handykamera – in Sekunden und ohne Server.',
+      help: 'Anleitung',
+      privacy: 'Datenschutzerklärung',
+      whatTitle: 'Was die App kann',
+      f1: 'Erstelle die Vorlage deiner Prüfung: Fragen, Optionen, richtige Antworten, Abzug für falsche Antworten und Höchstnote.',
+      f2: 'Erzeuge und drucke den Antwortbogen als PDF, mit dem Namen und dem Logo deiner Schule.',
+      f3: 'Fotografiere jeden Bogen: Die App liest die Markierungen, berechnet die Note und lässt dich sie vor dem Speichern überprüfen.',
+      f4: 'Sieh dir die Ergebnisse nach Prüfung, Klasse und Person an, mit Statistiken pro Frage und Fortschritt nach Kriterium.',
+      f5: 'Bewerte auch mit Bewertungsrastern und exportiere die Ergebnisse nach Excel.',
+      gcTitle: 'Optionale Verbindung zu Google Classroom',
+      gc1: 'Nur wenn du es möchtest, kann FullGrader die Teilnehmerliste eines Classroom-Kurses importieren und die Noten einer Prüfung als Entwurf senden. Dafür bittet die App Google um folgende Berechtigungen: deine Kurse ansehen, die Teilnehmerlisten ansehen und eine Aufgabe mit Noten erstellen.',
+      gc2: 'Sie werden ausschließlich für diese beiden Aktionen verwendet. Die von Google empfangenen Daten verlassen dein Handy nicht, werden auf keinem Server gespeichert und an niemanden weitergegeben. Die Nutzung der über Google-APIs erhaltenen Informationen durch FullGrader entspricht der Richtlinie zu Nutzerdaten für Google API-Dienste, einschließlich der Anforderungen zur eingeschränkten Nutzung (Limited Use).',
+      dataTitle: 'Deine Daten gehören dir',
+      data1: 'Schülerinnen und Schüler, Noten und Fotos werden ausschließlich auf deinem Gerät gespeichert. FullGrader hat weder Benutzerkonten noch Werbung. Du kannst passwortgeschützte, verschlüsselte Sicherungen speichern und die App per Fingerabdruck, Gesichtserkennung oder PIN sperren.',
+      privacyFull: 'Datenschutzerklärung lesen',
+      langs: 'Verfügbar auf Spanisch, Katalanisch, Galicisch, Baskisch, Englisch, Deutsch, Französisch, Italienisch und Portugiesisch. Läuft auf Android-Handys und -Tablets.'
+    },
+    fr: {
+      closeTitle: 'Corrigez en quelques secondes', availLbl: 'Disponible en 9 langues', devices: 'Téléphones et tablettes Android', devicesIos: 'iPhone et iPad (bientôt)',
+      watch: 'Voir comment ça marche', waitBtn: 'Prévenez-moi', waitSub: 'à la sortie sur l’App Store (iPhone et iPad)',
+      pillTag: 'Nouveau', pill: 'FullGrader est disponible sur Google Play',
+      lead: 'Conçue par des enseignants, pour les enseignants. Les données de vos élèves ne quittent jamais votre téléphone.',
+      gpLegal: 'Google Play et le logo Google Play sont des marques de Google LLC. Apple, le logo Apple et App Store sont des marques d’Apple Inc., déposées aux États-Unis et dans d’autres pays.',
+      getPlay: 'Disponible sur Google Play',
+      soon: 'Bientôt',
+      d1: 'Scanner', d2: 'Corriger', d3: 'Résultats', d4: 'Progrès',
+      title: 'FullGrader · Corrigez vos QCM avec l’appareil photo de votre téléphone',
+      tagline: 'Corrigez vos QCM avec l’appareil photo de votre téléphone, en quelques secondes et sans serveurs.',
+      help: 'Tutoriel',
+      privacy: 'Politique de confidentialité',
+      whatTitle: 'Ce que fait l’application',
+      f1: 'Créez le modèle de votre examen : questions, options, bonnes réponses, pénalité et note maximale.',
+      f2: 'Générez et imprimez la feuille de réponses en PDF, avec le nom et le logo de votre établissement.',
+      f3: 'Prenez chaque feuille en photo : l’application lit les marques, calcule la note et vous laisse la vérifier avant de l’enregistrer.',
+      f4: 'Consultez les résultats par examen, par classe et par élève, avec des statistiques par question et le progrès par critère.',
+      f5: 'Évaluez aussi avec des grilles d’évaluation et exportez les résultats vers Excel.',
+      gcTitle: 'Connexion facultative à Google Classroom',
+      gc1: 'Si vous le demandez, FullGrader peut importer la liste des élèves d’une classe Classroom et envoyer les notes d’un examen en brouillon. Pour cela, il demande à Google les autorisations suivantes : voir vos cours, voir les listes d’élèves et créer un devoir avec des notes.',
+      gc2: 'Elles ne servent qu’à ces deux actions. Les données reçues de Google ne quittent pas votre téléphone, ne sont enregistrées sur aucun serveur et ne sont partagées avec personne. L’utilisation par FullGrader des informations reçues des API Google respecte le Règlement sur les données utilisateur des services d’API Google, y compris les exigences relatives à l’utilisation limitée.',
+      dataTitle: 'Vos données vous appartiennent',
+      data1: 'Les élèves, les notes et les photos sont enregistrés uniquement sur votre appareil. FullGrader n’a ni comptes utilisateur ni publicité. Vous pouvez enregistrer des sauvegardes chiffrées par mot de passe et verrouiller l’application par empreinte digitale, reconnaissance faciale ou code PIN.',
+      privacyFull: 'Lire la politique de confidentialité',
+      langs: 'Disponible en espagnol, catalan, galicien, basque, anglais, allemand, français, italien et portugais. Fonctionne sur téléphones et tablettes Android.'
+    },
+    it: {
+      closeTitle: 'Inizia a correggere in pochi secondi', availLbl: 'Disponibile in 9 lingue', devices: 'Telefoni e tablet Android', devicesIos: 'iPhone e iPad (prossimamente)',
+      watch: 'Guarda come funziona', waitBtn: 'Avvisami', waitSub: 'quando esce sull’App Store (iPhone e iPad)',
+      pillTag: 'Novità', pill: 'FullGrader è disponibile su Google Play',
+      lead: 'Creata da docenti, per i docenti. I dati dei tuoi studenti non lasciano mai il tuo telefono.',
+      gpLegal: 'Google Play e il logo Google Play sono marchi di Google LLC. Apple, il logo Apple e App Store sono marchi di Apple Inc., registrati negli Stati Uniti e in altri Paesi.',
+      getPlay: 'Disponibile su Google Play',
+      soon: 'Prossimamente',
+      d1: 'Scansiona', d2: 'Correggi', d3: 'Risultati', d4: 'Progressi',
+      title: 'FullGrader · Correggi i test a risposta multipla con la fotocamera del telefono',
+      tagline: 'Correggi i test a risposta multipla con la fotocamera del telefono, in pochi secondi e senza server.',
+      help: 'Tutorial',
+      privacy: 'Informativa sulla privacy',
+      whatTitle: 'Cosa fa l’app',
+      f1: 'Crea il modello della tua verifica: domande, opzioni, risposte corrette, penalità e voto massimo.',
+      f2: 'Genera e stampa il foglio delle risposte in PDF, con il nome e il logo della tua scuola.',
+      f3: 'Fai una foto a ogni foglio: l’app legge i segni, calcola il voto e ti permette di controllarlo prima di salvarlo.',
+      f4: 'Consulta i risultati per verifica, per classe e per studente, con statistiche per domanda e progressi per criterio.',
+      f5: 'Valuta anche con le rubriche ed esporta i risultati in Excel.',
+      gcTitle: 'Connessione facoltativa a Google Classroom',
+      gc1: 'Solo se lo richiedi tu, FullGrader può importare l’elenco degli studenti di un corso di Classroom e inviare i voti di una verifica come bozza. A tal fine chiede a Google queste autorizzazioni: vedere i tuoi corsi, vedere gli elenchi degli studenti e creare un compito con i voti.',
+      gc2: 'Vengono utilizzate solo per queste due azioni. I dati ricevuti da Google non escono dal tuo telefono, non vengono salvati su alcun server né condivisi con nessuno. L’uso che FullGrader fa delle informazioni ricevute dalle API di Google è conforme alle Norme sui dati utente dei servizi API di Google, inclusi i requisiti di utilizzo limitato.',
+      dataTitle: 'I tuoi dati sono tuoi',
+      data1: 'Studenti, voti e foto vengono salvati esclusivamente sul tuo dispositivo. FullGrader non ha account utente né pubblicità. Puoi salvare backup crittografati con una password e bloccare l’app con l’impronta digitale, il riconoscimento facciale o un PIN.',
+      privacyFull: 'Leggi l’informativa sulla privacy',
+      langs: 'Disponibile in spagnolo, catalano, galiziano, basco, inglese, tedesco, francese, italiano e portoghese. Funziona su telefoni e tablet Android.'
+    },
+    pt: {
+      closeTitle: 'Comece a corrigir em segundos', availLbl: 'Disponível em 9 idiomas', devices: 'Telemóveis e tablets Android', devicesIos: 'iPhone e iPad (brevemente)',
+      watch: 'Ver como funciona', waitBtn: 'Avise-me', waitSub: 'quando sair na App Store (iPhone e iPad)',
+      pillTag: 'Novidade', pill: 'O FullGrader já está no Google Play',
+      lead: 'Feita por professores, para professores. Os dados dos seus alunos nunca saem do seu telemóvel.',
+      gpLegal: 'Google Play e o logótipo do Google Play são marcas da Google LLC. Apple, o logótipo da Apple e App Store são marcas da Apple Inc., registadas nos EUA e noutros países.',
+      getPlay: 'Disponível no Google Play',
+      soon: 'Brevemente',
+      d1: 'Digitalizar', d2: 'Corrigir', d3: 'Resultados', d4: 'Progresso',
+      title: 'FullGrader · Corrija testes de escolha múltipla com a câmara do telemóvel',
+      tagline: 'Corrija testes de escolha múltipla com a câmara do telemóvel, em segundos e sem servidores.',
+      help: 'Tutorial',
+      privacy: 'Política de privacidade',
+      whatTitle: 'O que faz a aplicação',
+      f1: 'Crie o modelo do seu teste: perguntas, opções, respostas certas, penalização e nota máxima.',
+      f2: 'Gere e imprima a folha de respostas em PDF, com o nome e o logótipo da sua escola.',
+      f3: 'Tire uma fotografia a cada folha: a aplicação lê as marcas, calcula a nota e deixa-o revê-la antes de a guardar.',
+      f4: 'Consulte os resultados por teste, por turma e por aluno, com estatísticas por pergunta e progresso por critério.',
+      f5: 'Avalie também com rubricas e exporte os resultados para Excel.',
+      gcTitle: 'Ligação opcional ao Google Classroom',
+      gc1: 'Se o pedir, o FullGrader pode importar a lista de alunos de uma turma do Classroom e enviar as notas de um teste como rascunho. Para isso, pede à Google estas autorizações: ver os seus cursos, ver as listas de alunos e criar um trabalho com notas.',
+      gc2: 'São utilizadas apenas para essas duas ações. Os dados que chegam da Google não saem do seu telemóvel, não são guardados em nenhum servidor nem partilhados com ninguém. A utilização que o FullGrader faz das informações recebidas das API da Google cumpre a Política de Dados do Utilizador dos Serviços de API da Google, incluindo os requisitos de utilização limitada.',
+      dataTitle: 'Os seus dados são seus',
+      data1: 'Alunos, notas e fotografias são guardados apenas no seu dispositivo. O FullGrader não tem contas de utilizador nem publicidade. Pode guardar cópias de segurança encriptadas com palavra-passe e bloquear a aplicação com impressão digital, reconhecimento facial ou PIN.',
+      privacyFull: 'Ler a política de privacidade',
+      langs: 'Disponível em espanhol, catalão, galego, basco, inglês, alemão, francês, italiano e português. Funciona em telemóveis e tablets Android.'
+    }
+  };
+  var KEY = 'fullgrader-home-lang';
+  /* «Veure com funciona» y el botón de la barra bajan con suavidad hasta «Què fa l'app» */
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function toApp(e) {
+    var t = document.getElementById('app'); if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
+    if (history.replaceState) history.replaceState(null, '', '#app');
+  }
+  document.querySelectorAll('.fg-watch').forEach(function (a) { a.addEventListener('click', toApp); });
+  function pick() {
+    try { var s = localStorage.getItem(KEY); if (s && T[s]) return s; } catch (e) {}
+    var l = (navigator.language || 'es').slice(0, 2).toLowerCase();
+    return T[l] ? l : 'es';
+  }
+  function render(lang) {
+    var d = T[lang];
+    document.documentElement.lang = lang;
+    document.title = d.title;
+    document.querySelectorAll('[data-i]').forEach(function (el) {
+      var key = el.getAttribute('data-i'), v = d[key];
+      if (!v) return;
+      if (key === 'tagline' && el.tagName === 'H1') {
+        /* La primera palabra del titular va en lila */
+        var cut = v.indexOf(' ');
+        el.textContent = '';
+        var s = document.createElement('span'); s.className = 'hl'; s.textContent = v.slice(0, cut);
+        el.appendChild(s); el.appendChild(document.createTextNode(v.slice(cut)));
+      } else if (key === 'lead') {
+        /* Segunda frase («los datos nunca salen de tu móvil») destacada */
+        var p = v.search(/[.!?] /), a = document.createElement('span'), b = document.createElement('span');
+        el.textContent = '';
+        if (p < 0) { el.textContent = v; return; }
+        a.className = 'first'; a.textContent = v.slice(0, p + 1);
+        b.className = 'data'; b.textContent = v.slice(p + 2);
+        var k = document.createElement('span'); k.className = 'lk'; k.setAttribute('aria-hidden', 'true');
+        /* Las dos últimas palabras van juntas para que nunca quede una sola en la 2.ª línea */
+        var t = b.textContent, cut2 = t.lastIndexOf(' ');
+        if (cut2 > 0) { b.textContent = t.slice(0, cut2 + 1); var nw = document.createElement('span'); nw.className = 'nw'; nw.textContent = t.slice(cut2 + 1); b.appendChild(nw); }
+        var sec = document.createElement('span'); sec.className = 'sec';
+        sec.appendChild(k); sec.appendChild(b);
+        el.appendChild(a); el.appendChild(sec);
+      } else el.textContent = v;
+    });
+    document.querySelectorAll('[data-ph]').forEach(function (el) {
+      var v = d[el.getAttribute('data-ph')]; if (v) el.setAttribute('placeholder', v);
+    });
+    var BADGE = { es: 'Spanish', ca: 'Catalan', gl: 'Galician', eu: 'Basque', en: 'English', de: 'German', fr: 'French', it: 'Italian', pt: 'Portuguese-Portugal' };
+    document.querySelectorAll('img[data-shot]').forEach(function (img) {
+      img.src = 'help/img/' + lang + '/' + img.getAttribute('data-shot') + '.jpg';
+    });
+    document.querySelectorAll('img[data-badge]').forEach(function (img) {
+      img.src = 'badges/GetItOnGooglePlay_Badge_Web_color_' + BADGE[lang] + '.svg';
+      img.alt = d.getPlay;
+    });
+    FGBar.sync(lang);
+    try { localStorage.setItem(KEY, lang); } catch (e) {}
+  }
+  FGBar.onChange(render);
+  render(pick());
+})();
+</script>
+<script>
+/* Demo animada del móvil: escanear → hoja corregida → resultados → progreso */
+(function () {
+  var demo = document.getElementById('demo'); if (!demo) return;
+  var stage = document.getElementById('stage') || demo.parentNode, scr = demo.querySelectorAll('.scr'), btns = stage.querySelectorAll('.demo-steps button');
+  var DUR = [3400, 3200, 3400, 3200], i = 1, timer = null;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function show(n) {
+    i = n;
+    for (var k = 0; k < scr.length; k++) scr[k].classList.toggle('on', k === n);
+    for (var b = 0; b < btns.length; b++) btns[b].setAttribute('aria-pressed', b === n ? 'true' : 'false');
+    stage.setAttribute('data-step', n);
+    demo.classList.remove('run'); void demo.offsetWidth; demo.classList.add('run');
+  }
+  function loop() { timer = setTimeout(function () { show((i + 1) % scr.length); loop(); }, DUR[i]); }
+  for (var b = 0; b < btns.length; b++) btns[b].addEventListener('click', function () {
+    clearTimeout(timer); show(+this.getAttribute('data-step')); if (!still) loop();
+  });
+  show(still ? 1 : 0);
+  if (!still) loop();
+  document.addEventListener('visibilitychange', function () {
+    if (still) return; clearTimeout(timer); if (!document.hidden) loop();
+  });
+})();
+</script>
+<script>
+/* Profundidad: el móvil y los adornos se mueven un poco al mover el ratón */
+(function () {
+  var stage = document.getElementById('stage'); if (!stage) return;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fine = window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+  if (still || !fine) return;
+  var raf = 0, x = 0, y = 0;
+  window.addEventListener('mousemove', function (e) {
+    x = (e.clientX / window.innerWidth) * 2 - 1; y = (e.clientY / window.innerHeight) * 2 - 1;
+    if (!raf) raf = requestAnimationFrame(function () { raf = 0; stage.style.setProperty('--mx', x.toFixed(3)); stage.style.setProperty('--my', y.toFixed(3)); });
+  }, { passive: true });
+  document.addEventListener('mouseleave', function () { stage.style.setProperty('--mx', 0); stage.style.setProperty('--my', 0); });
+})();
+</script>
+<script>
+  // Mini-vídeos de «Qué hace la app»: en ordenador se reproducen de uno en uno (1 → 5);
+  // en móvil, el que está en pantalla. Fuera de pantalla, todo quieto.
+  (function () {
+    var list = document.querySelector('.feat-list');
+    if (!list || !('IntersectionObserver' in window) || !Element.prototype.getAnimations) return;
+    var items = [].slice.call(list.children), DUR = 7000, idx = 0, timer = 0, seen = false;
+    var anims = function (li) { var v = li.querySelector('.vs'); return v ? v.getAnimations({ subtree: true }) : []; };
+    var stop = function (li) { li.classList.remove('on'); anims(li).forEach(function (a) { a.pause(); a.currentTime = 0; }); };
+    var start = function (li) { li.classList.add('on'); anims(li).forEach(function (a) { a.currentTime = 0; a.play(); }); };
+    var wide = window.matchMedia('(min-width: 901px)');
+    var stopAll = function () { clearTimeout(timer); items.forEach(stop); };
+    var next = function () {
+      clearTimeout(timer); items.forEach(stop);
+      if (!seen) return;
+      start(items[idx]);
+      timer = setTimeout(function () { idx = (idx + 1) % items.length; next(); }, DUR);
+    };
+    stopAll();
+    // Ordenador: secuencia y, al pasar el ratón, se reproduce esa tarjeta
+    new IntersectionObserver(function (es) {
+      if (!wide.matches) return;
+      seen = es[0].isIntersecting; seen ? next() : stopAll();
+    }, { threshold: 0.35 }).observe(list);
+    items.forEach(function (li, k) {
+      li.addEventListener('mouseenter', function () { if (wide.matches && seen && idx !== k) { idx = k; next(); } });
+    });
+    // Móvil: se mueve la tarjeta visible del carrusel
+    var io = new IntersectionObserver(function (es) {
+      if (wide.matches) return;
+      es.forEach(function (e) { e.isIntersecting ? start(e.target) : stop(e.target); });
+    }, { threshold: 0.6 });
+    items.forEach(function (li) { io.observe(li); });
+    wide.addEventListener && wide.addEventListener('change', function () { stopAll(); seen = false; });
+  })();
+</script>
+<script src="ui.js?v=20261113a"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ecd0814faef9474b99f98e1efa2c1651"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
