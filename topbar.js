@@ -1,9 +1,9 @@
 /* Barra fija común a toda la web: enlaces a las páginas (o «Menú ⌄» si no caben) e idioma («Idioma ⌄»).
    Cada página llama a FGBar.sync(idioma) cuando cambia de idioma. */
 (function () {
-  var LANGWORD = { es: 'Idioma', ca: 'Idioma', gl: 'Idioma', eu: 'Hizkuntza', en: 'Language', de: 'Sprache', fr: 'Langue', it: 'Lingua', pt: 'Idioma' };
-  var MENUWORD = { es: 'Menú', ca: 'Menú', gl: 'Menú', eu: 'Menua', en: 'Menu', de: 'Menü', fr: 'Menu', it: 'Menu', pt: 'Menu' };
-  var WAIT = {"es": "Lista de espera", "ca": "Llista d’espera", "gl": "Lista de espera", "eu": "Itxaron-zerrenda", "en": "Waitlist", "de": "Warteliste", "fr": "Liste d’attente", "it": "Lista d’attesa", "pt": "Lista de espera"};
+  var LANGWORD = { es: 'Idioma', ca: 'Idioma', gl: 'Idioma', eu: 'Hizkuntza', en: 'Language', de: 'Sprache', fr: 'Langue', it: 'Lingua', pt: 'Idioma', nl: "Taal", pl: "Język", sv: "Språk", da: "Sprog", nb: "Språk", ja: "言語", ko: "언어", zh: "语言" };
+  var MENUWORD = { es: 'Menú', ca: 'Menú', gl: 'Menú', eu: 'Menua', en: 'Menu', de: 'Menü', fr: 'Menu', it: 'Menu', pt: 'Menu', nl: "Menu", pl: "Menu", sv: "Meny", da: "Menu", nb: "Meny", ja: "メニュー", ko: "메뉴", zh: "菜单" };
+  var WAIT = {"es": "Lista de espera", "ca": "Llista d’espera", "gl": "Lista de espera", "eu": "Itxaron-zerrenda", "en": "Waitlist", "de": "Warteliste", "fr": "Liste d’attente", "it": "Lista d’attesa", "pt": "Lista de espera", "nl": "Wachtlijst", "pl": "Lista oczekujących", "sv": "Väntelista", "da": "Venteliste", "nb": "Venteliste", "ja": "お知らせ登録", "ko": "대기자 명단", "zh": "候补名单"};
   var WAIT_URL = 'https://f85ce99d.sibforms.com/serve/MUIFAGdONvu2Or3XUvZkQLkkwq7JVQWtMUESx0iELLF1ciH_cfYDXjxbQzK_j2yA-rfPDTi43lahtZKG3pTLS0mUB4jx42o1EiM5l70N1m1qs5Wk8_yIlKx9g9DCIgZogxpYuLfpQgJLM4h25E736nrnQ5ArJioUJAKXexv7ISx71DiRBJ3XB0UPxp_9wsU-9IS1Tt2uOEIvA0ygoA==';
   var BAR = ['help', 'premium', 'faq', 'contact'];
   var PAGES = ['home', 'help', 'premium', 'faq', 'contact', 'privacy', 'terms'];
@@ -17,7 +17,15 @@
     de: { home: 'Start', help: 'Hilfe', premium: 'Premium', faq: 'Häufige Fragen', contact: 'Kontakt', privacy: 'Datenschutz', terms: 'Bedingungen' },
     fr: { home: 'Accueil', help: 'Aide', premium: 'Premium', faq: 'Questions fréquentes', contact: 'Contact', privacy: 'Confidentialité', terms: 'Conditions' },
     it: { home: 'Home', help: 'Guida', premium: 'Premium', faq: 'Domande frequenti', contact: 'Contatti', privacy: 'Privacy', terms: 'Condizioni' },
-    pt: { home: 'Início', help: 'Ajuda', premium: 'Premium', faq: 'Perguntas frequentes', contact: 'Contacto', privacy: 'Privacidade', terms: 'Termos' }
+    pt: { home: 'Início', help: 'Ajuda', premium: 'Premium', faq: 'Perguntas frequentes', contact: 'Contacto', privacy: 'Privacidade', terms: 'Termos' },
+    nl: {"home": "Start", "help": "Hulp", "premium": "Premium", "faq": "Veelgestelde vragen", "contact": "Contact", "privacy": "Privacy", "terms": "Voorwaarden"},
+    pl: {"home": "Start", "help": "Pomoc", "premium": "Premium", "faq": "Pytania i odpowiedzi", "contact": "Kontakt", "privacy": "Prywatność", "terms": "Warunki"},
+    sv: {"home": "Hem", "help": "Hjälp", "premium": "Premium", "faq": "Vanliga frågor", "contact": "Kontakt", "privacy": "Integritet", "terms": "Villkor"},
+    da: {"home": "Start", "help": "Hjælp", "premium": "Premium", "faq": "Ofte stillede spørgsmål", "contact": "Kontakt", "privacy": "Privatliv", "terms": "Vilkår"},
+    nb: {"home": "Hjem", "help": "Hjelp", "premium": "Premium", "faq": "Vanlige spørsmål", "contact": "Kontakt", "privacy": "Personvern", "terms": "Vilkår"},
+    ja: {"home": "ホーム", "help": "ヘルプ", "premium": "Premium", "faq": "よくある質問", "contact": "お問い合わせ", "privacy": "プライバシー", "terms": "利用規約"},
+    ko: {"home": "홈", "help": "도움말", "premium": "Premium", "faq": "자주 묻는 질문", "contact": "문의", "privacy": "개인정보 보호", "terms": "이용약관"},
+    zh: {"home": "首页", "help": "帮助", "premium": "Premium", "faq": "常见问题", "contact": "联系我们", "privacy": "隐私", "terms": "条款"}
   };
   var KEY = 'fullgrader-home-lang';
   var page = document.body.getAttribute('data-page') || 'home';
@@ -174,6 +182,7 @@
     try { saved = localStorage.getItem(KEY); } catch (e) {}
     if (saved && langs.indexOf(saved) >= 0) return saved;
     var nav = (navigator.language || '').slice(0, 2).toLowerCase();
+    if (nav === 'no' || nav === 'nn') nav = 'nb';
     return langs.indexOf(nav) >= 0 ? nav : 'es';
   }
 
