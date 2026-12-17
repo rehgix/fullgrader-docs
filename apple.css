@@ -1,0 +1,154 @@
+/* =====================================================================
+   apple.css · Guía de estilo Apple aplicada a fullgrader.app
+   (se carga la última, después de ui.css). Se apoya en la skill apple-design:
+   1. Muelles (easing con linear()) y respuesta inmediata al pulsar
+   2. Materiales translúcidos: barra, desplegables, cristal con profundidad
+   3. Superficies: esquinas amplias, borde finísimo, sombra difusa
+   4. Tipografía: tracking e interlineado según el tamaño
+   5. Borde de desplazamiento en vez de líneas duras
+   6. Accesibilidad: menos movimiento, menos transparencia, más contraste
+   ===================================================================== */
+
+:root {
+  /* Muelle críticamente amortiguado (sin rebote): el de uso general */
+  --ap-spring: linear(0, .1 3%, .32 8%, .56 14%, .76 21%, .9 29%, .96 38%, .99 50%, 1);
+  /* Muelle con un poco de rebote: solo para gestos con inercia */
+  --ap-spring-bounce: linear(0, .3 6%, .72 14%, 1.04 24%, 1.06 32%, 1.01 46%, .995 60%, 1);
+  --ap-press: 110ms cubic-bezier(.2, .8, .2, 1);
+  --ap-edge: rgba(255, 255, 255, .7);
+  --ap-hair: rgba(226, 232, 240, .6);
+  --ap-shadow: 0 8px 30px rgba(0, 0, 0, .04);
+  --ap-shadow-lift: 0 14px 40px rgba(55, 48, 163, .09);
+}
+
+/* ---------- 1. Respuesta inmediata: al pulsar, no al soltar ---------- */
+.btn, .tb-cta, .tb-dd-btn, .soon-badge, .play-badge, .faq-filters button, .copy-mail,
+.ff-soc a, .tb-links a, .section-header, .faq summary, .help-search .clr {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.btn:active, .tb-cta:active, .soon-badge:active, .play-badge:active, .faq-filters button:active,
+.copy-mail:active, .ff-soc a:active, .tb-dd-btn:active {
+  transform: scale(.965) !important;
+  transition-duration: 70ms !important;
+  transition-timing-function: cubic-bezier(.2, .8, .2, 1) !important;
+}
+.section-header:active, .faq summary:active { background: rgba(245, 243, 255, .7); transition: background 70ms; }
+.tb-links a:active, .tb-dd-list li:active { transform: scale(.97); transition: transform 70ms; }
+/* Al soltar vuelve con muelle (continúa desde donde está, no salta) */
+.btn, .tb-cta, .soon-badge, .play-badge, .faq-filters button, .copy-mail, .ff-soc a {
+  transition-property: transform, background-color, border-color, color, box-shadow !important;
+  transition-duration: .45s, .2s, .2s, .2s, .3s !important;
+  transition-timing-function: var(--ap-spring), ease, ease, ease, ease !important;
+}
+
+/* Desplegables: nacen en el botón que los abre y se materializan (desenfoque + escala) */
+.tb-dd-list {
+  transition: opacity .2s ease, transform .45s var(--ap-spring), filter .3s ease, visibility 0s linear .3s !important;
+  filter: blur(6px);
+}
+.tb-dd.open .tb-dd-list {
+  filter: blur(0);
+  transition: opacity .2s ease, transform .45s var(--ap-spring), filter .3s ease, visibility 0s !important;
+}
+.tb-dd .tb-arrow { transition: transform .45s var(--ap-spring) !important; }
+.chevron { transition: transform .45s var(--ap-spring) !important; }
+.faq summary::before, .faq summary::after { transition: transform .45s var(--ap-spring), background .25s !important; }
+
+/* Tarjetas: se elevan al pasar el ratón con muelle, nunca con salto */
+.section, .tile, .way, .ask, .doc-card {
+  transition: transform .5s var(--ap-spring), box-shadow .35s ease, border-color .25s ease !important;
+}
+
+/* ---------- 2. Materiales translúcidos ---------- */
+.topbar {
+  background: rgba(255, 255, 255, .62) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(180%) !important; backdrop-filter: blur(22px) saturate(180%) !important;
+  box-shadow: inset 0 1px 0 var(--ap-edge) !important;      /* borde superior brillante: la luz toca el material */
+  border-bottom-color: transparent !important;
+}
+.topbar.scrolled { box-shadow: inset 0 1px 0 var(--ap-edge), 0 10px 30px -22px rgba(15, 23, 42, .28) !important; border-bottom-color: transparent !important; }
+
+.tb-dd-list {
+  background: rgba(255, 255, 255, .78) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--ap-hair) !important; border-radius: 18px !important; padding: 7px !important;
+  box-shadow: inset 0 1px 0 var(--ap-edge), 0 18px 50px -12px rgba(15, 23, 42, .18) !important;
+}
+.tb-dd-list li { border-radius: 11px !important; }
+.tb-dd-list li:hover, .tb-dd-list li:focus { background: rgba(245, 243, 255, .85) !important; }
+
+.toc-mini { background: rgba(255, 255, 255, .7) !important; -webkit-backdrop-filter: blur(20px) saturate(180%) !important; backdrop-filter: blur(20px) saturate(180%) !important; }
+
+/* Botones secundarios: cristal ligero sobre fondo blanco */
+.btn.ghost, .copy-mail:not(.done), .faq-filters button:not([aria-pressed="true"]), .ff-soc a {
+  background: rgba(255, 255, 255, .72) !important;
+  -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
+}
+
+/* ---------- 3. Superficies: esquinas amplias, borde finísimo, sombra difusa ---------- */
+body[data-page] .tile, body[data-page] .way, body[data-page] .ask, body[data-page] .doc-card,
+body[data-page] .section, body[data-page] .faq details, body[data-page] .toc, body[data-page] .aside-toc,
+body[data-page] .table-wrap, body[data-page] .facts > div, body[data-page] .glass {
+  border: 1px solid var(--ap-hair) !important;
+  border-radius: 24px !important;
+  box-shadow: var(--ap-shadow) !important;
+}
+body[data-page] .faq details { border-radius: 20px !important; }
+body[data-page] .toc, body[data-page] .aside-toc { border-radius: 20px !important; }
+body[data-page] .section:not(.open):hover,
+body[data-page] .tile:hover, body[data-page] .way:hover, body[data-page] .ask:hover {
+  border-color: rgba(199, 210, 254, .7) !important;
+  box-shadow: var(--ap-shadow-lift) !important;
+  transform: translateY(-2px);
+}
+.section.open, .faq details[open] { box-shadow: var(--ap-shadow-lift) !important; }
+/* El resalte de la tabla Premium: tinte pastel, sin línea gruesa de color */
+body[data-page="premium"] .compare thead th.pcol { box-shadow: none !important; background: rgba(238, 242, 255, .85) !important; }
+body[data-page] .band .lead { border-radius: 22px !important; }
+.fg-foot-in { border-top-color: transparent !important; box-shadow: 0 -1px 0 rgba(226, 232, 240, .5); }
+
+/* ---------- 4. Tipografía: el tracking y el interlineado dependen del tamaño ---------- */
+html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; font-optical-sizing: auto; }
+body { line-height: 1.55; }
+h1, .band h1, .hero h1 { letter-spacing: -.035em !important; line-height: 1.06 !important; text-wrap: balance; }
+h2, .s-h2, .prose h2 { letter-spacing: -.028em !important; line-height: 1.14 !important; text-wrap: balance; }
+h3 { letter-spacing: -.018em; line-height: 1.25; text-wrap: balance; }
+h4 { letter-spacing: -.01em; }
+p, li { text-wrap: pretty; }
+.prose p, .prose li { line-height: 1.62; }
+/* Texto pequeño: un poco más de aire entre letras para que se lea */
+small, .help-count, .ff-legal, .sb-top, .kicker { letter-spacing: .012em; }
+/* Sobre superficies translúcidas, texto con más contraste y algo más de peso */
+.topbar, .tb-dd-list, .toc-mini { color: var(--ink-1); }
+.tb-links a, .tb-dd-list li { font-weight: 560; letter-spacing: .005em; }
+
+/* ---------- 5. Borde de desplazamiento: se funde, no corta ---------- */
+.toc-mini::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: -14px; height: 14px; pointer-events: none;
+  background: linear-gradient(rgba(255, 255, 255, .7), transparent);
+}
+
+/* ---------- 6. Accesibilidad ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .btn:active, .tb-cta:active, .soon-badge:active, .play-badge:active, .faq-filters button:active,
+  .copy-mail:active, .ff-soc a:active, .tb-dd-btn:active { transform: none !important; }
+  .tb-dd-list { filter: none !important; transform: none !important; transition: opacity .2s ease, visibility 0s linear .2s !important; }
+  .tb-dd.open .tb-dd-list { transition: opacity .2s ease, visibility 0s !important; }
+  body[data-page] .section:not(.open):hover, body[data-page] .tile:hover, body[data-page] .way:hover, body[data-page] .ask:hover { transform: none !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .topbar, .tb-dd-list, .toc-mini, .btn.ghost, .copy-mail:not(.done), .faq-filters button:not([aria-pressed="true"]), .ff-soc a {
+    background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+  .toc-mini::after { display: none; }
+}
+@media (prefers-contrast: more) {
+  :root { --ap-hair: rgba(71, 85, 105, .55); }
+  .topbar, .tb-dd-list, .toc-mini { background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  .topbar.scrolled { border-bottom: 1px solid #475569 !important; }
+}
+/* Sin soporte de desenfoque: fondo casi sólido para que se lea */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .topbar, .tb-dd-list, .toc-mini { background: rgba(255, 255, 255, .96) !important; }
+}

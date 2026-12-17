@@ -22,17 +22,21 @@
     function t(i) { return (TXT[lang()] || TXT.en)[i]; }
 
     /* Abrir y cerrar con animación de altura */
+    // Interrumpible: si se pulsa a mitad de animación, parte de la altura que se ve en ese instante.
+    var SPRING = (window.CSS && CSS.supports && CSS.supports('animation-timing-function', 'linear(0, 1)'))
+      ? 'linear(0, .1 3%, .32 8%, .56 14%, .76 21%, .9 29%, .96 38%, .99 50%, 1)' : 'cubic-bezier(.2,.8,.2,1)';
     function setOpen(sec, open) {
       var body = sec.querySelector('.section-body');
       if (!body || still || !body.animate) { sec.classList.toggle('open', open); return; }
-      if (sec._anim) sec._anim.cancel();
-      var from, to;
-      if (open) { sec.classList.add('open'); to = body.scrollHeight; from = 0; }
-      else { from = body.scrollHeight; to = 0; sec.classList.add('anim'); sec.classList.remove('open'); }
-      var a = body.animate([{ height: from + 'px', opacity: open ? 0 : 1 }, { height: to + 'px', opacity: open ? 1 : 0 }],
-        { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' });
+      var live = null;
+      if (sec._anim) { live = { h: body.getBoundingClientRect().height, o: parseFloat(getComputedStyle(body).opacity) }; sec._anim.cancel(); }
+      var from, to, o0, o1;
+      if (open) { sec.classList.add('open'); to = body.scrollHeight; from = live ? live.h : 0; o0 = live ? live.o : 0; o1 = 1; }
+      else { from = live ? live.h : body.scrollHeight; to = 0; o0 = live ? live.o : 1; o1 = 0; sec.classList.add('anim'); sec.classList.remove('open'); }
+      var a = body.animate([{ height: from + 'px', opacity: o0 }, { height: to + 'px', opacity: o1 }],
+        { duration: 450, easing: SPRING });
       sec._anim = a;
-      a.onfinish = a.oncancel = function () { sec.classList.remove('anim'); sec._anim = null; };
+      a.onfinish = a.oncancel = function () { if (sec._anim === a) { sec.classList.remove('anim'); sec._anim = null; } };
     }
     window.toggle = function (header) { var s = header.parentElement; setOpen(s, !s.classList.contains('open')); };
     // Accesible con teclado: las cabeceras se comportan como botones.
